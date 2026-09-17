@@ -18,141 +18,155 @@
   },
   "home": {
     "hero": {
-      "badge": "Trusted. Professional. Reliable.",
-      "title_1": "Your Trusted Partner for",
-      "title_2": "in Qatar",
-      "desc": "Helping entrepreneurs, startups, SMEs and enterprises establish and grow their business in Qatar through professional, transparent and reliable business services.",
-      "btn_primary": "Start Your Business Today",
-      "btn_secondary": "Free Consultation"
+      "title": "When Accuracy Is Not Optional",
+      "desc": "Professional translation services for documents across personal, legal, business and official needs.",
+      "btn_1": "Know More",
+      "btn_2": "Connect With Us"
     },
-    "stats": {
-      "years": "Years Experience",
-      "businesses": "Businesses Served",
-      "satisfaction": "Client Satisfaction",
-      "support": "Reliable Support"
+    "about": {
+      "title": "Where Language Meets Purpose",
+      "subtitle": "Making Every Document Ready for Its Purpose",
+      "desc": "Accurate translation shaped around your purpose and requirements.",
+      "content": "Tuwa Business provides professional legal translation services in Qatar for documents that require accuracy, clarity and careful handling. From contracts, court documents and powers of attorney to certificates, business records and official paperwork, translations are prepared to suit different personal, legal, commercial and government requirements. With experienced language specialists and a focus on accuracy, every document is handled with attention to its meaning, terminology and purpose."
     },
     "services": {
-      "title": "Our Services",
-      "desc": "Comprehensive corporate solutions designed to simplify your business operations and ensure full compliance in Qatar.",
-      "s1": {
-        "title": "Business Setup",
-        "desc": "End-to-end company formation and registration services."
-      },
-      "s2": {
-        "title": "PRO Services",
-        "desc": "Government liaison and documentation processing."
-      },
-      "s3": {
-        "title": "Legal Translation",
-        "desc": "Certified legal translation for all official documents."
-      },
-      "s4": {
-        "title": "Document Attestation",
-        "desc": "Fast and reliable attestation from relevant ministries."
-      },
-      "s5": {
-        "title": "Debt Recovery",
-        "desc": "Professional and compliant debt clearance services."
-      },
-      "s6": {
-        "title": "Immigration Services",
-        "desc": "Visa processing, renewals, and labour services."
-      },
-      "btn": "View All Services",
-      "learn_more": "Learn More"
+      "title": "Our Translation Services",
+      "subtitle": "The Right Translation for Every Purpose",
+      "desc": "Comprehensive translation services for documents across industries, purposes, and requirements.",
+      "items": [
+        { "title": "Certified Legal Translation", "desc": "Legal documents for official and professional use." },
+        { "title": "General Translation", "desc": "Documents for personal, professional and everyday needs." },
+        { "title": "Business & Commercial Translation", "desc": "Business documents across commercial and corporate needs." },
+        { "title": "Medical Translation", "desc": "Medical content for healthcare and related requirements." },
+        { "title": "Technical Translation", "desc": "Technical content across engineering and industry requirements." },
+        { "title": "Personal Document Translation", "desc": "Personal documents for official and individual requirements." },
+        { "title": "Government Document Translation", "desc": "Documents for government, ministry and official procedures." },
+        { "title": "Multilingual Translation", "desc": "Translation support across multiple languages and requirements." }
+      ]
     },
     "why": {
-      "title": "Why Choose Tuwa",
-      "desc": "We combine deep local expertise with international standards of professionalism to deliver unmatched corporate services.",
-      "f1": "Experienced Professionals",
-      "f2": "Transparent Pricing",
-      "f3": "Fast Processing",
-      "f4": "Reliable Support",
-      "f5": "Government Expertise",
-      "f6": "End-to-End Solutions",
-      "t1": "Trust",
-      "t2": "Integrity",
-      "t3": "Reliable",
-      "t4": "Professional"
-    },
-    "core": {
-      "badge": "Core Advantage",
-      "title": "The TUWA Difference",
-      "desc": "Full Spectrum Compliance. Accelerated Delivery. Zero Hidden Costs.",
-      "btn": "Discover Our Advantages",
-      "i1": {
-        "title": "100% Secure",
-        "desc": "Legally compliant"
-      },
-      "i2": {
-        "title": "Fast Track",
-        "desc": "Accelerated setup"
-      },
-      "i3": {
-        "title": "Growth",
-        "desc": "Business expansion"
-      },
-      "i4": {
-        "title": "Expert PRO",
-        "desc": "Dedicated team"
-      }
-    },
-    "feedback": {
-      "badge": "Client Feedback",
-      "title_1": "CORPORATE",
-      "title_2": "TRUST",
-      "t1": {
-        "quote": "TUWA made our company formation in Qatar incredibly smooth. Their PRO team is exceptional.",
-        "name": "MICHAEL CHEN",
-        "title": "CEO, GLOBAL LOGISTICS"
-      },
-      "t2": {
-        "quote": "Best translation services in Doha. Their legal translations are fast and highly accurate.",
-        "name": "SARAH AHMED",
-        "title": "OPERATIONS DIRECTOR"
-      },
-      "t3": {
-        "quote": "Expert debt clearance support. They handled our complex legal settlements with total professionalism.",
-        "name": "ROBERT WILSON",
-        "title": "FOUNDER, TECHVENTURES"
-      }
-    },
-    "faq": {
-      "badge": "Support Hub",
-      "title_1": "Expert",
-      "title_2": "FAQ",
+      "title": "Why Choose Tuwa?",
+      "subtitle": "What Sets Our Translation Services Apart",
+      "desc": "From certified translation to local expertise, here’s what sets Tuwa apart.",
       "items": [
+        { "title": "Certified & Officially Recognised", "desc": "Suitable for official and legal requirements." },
+        { "title": "Experienced Language Specialists", "desc": "Skilled translators for varied requirements." },
+        { "title": "Accuracy & Quality Control", "desc": "Careful checks for accuracy and consistency." },
+        { "title": "Qatar-Focused Expertise", "desc": "Knowledge of local procedures and requirements." },
+        { "title": "Multiple Language Coverage", "desc": "Services across multiple language requirements." },
+        { "title": "Fast & Convenient Service", "desc": "Flexible options for urgent requirements." },
+        { "title": "Confidential Document Handling", "desc": "Secure handling of sensitive documents." },
+        { "title": "More Than Translation", "desc": "Attestation, PRO, and business services." }
+      ]
+    },
+    "languages": {
+      "title": "Languages We Translate",
+      "subtitle": "Translation Across Key Languages",
+      "desc": "Accurate services across languages for personal, business and official needs.",
+      "items": ["English", "Arabic"]
+    },
+    "documents": {
+      "title": "Documents We Translate",
+      "subtitle": "Documents for Every Personal, Professional and Official Need",
+      "desc": "From certificates and contracts to court, business and government documents, our services cover a wide range of requirements.",
+      "categories": [
         {
-          "question": "How long does company formation in Qatar take?",
-          "answer": "Typically, business setup in Qatar takes 2-4 weeks depending on the license type and ministry approvals. Our team accelerates this for Company formation qatar by handling all bureaucracy upfront."
+          "title": "Personal Documents",
+          "items": ["Birth Certificates", "Death Certificates", "Marriage Certificates", "Divorce Documents", "Passports", "Educational Certificates", "Degrees & Diplomas", "Transcripts & Mark Sheets", "Experience Certificates"]
         },
         {
-          "question": "What is required for legal translation in Doha?",
-          "answer": "To begin, we need the original documents or certified true copies. Our certified legal translators will process your documents to ensure they meet all governmental and judicial standards in Qatar."
+          "title": "Legal & Court Documents",
+          "items": ["Court Judgments", "Court Orders", "Power of Attorney (POA)", "Affidavits & Sworn Statements", "Contracts & Agreements", "Legal Notices & Correspondence", "Lawsuits & Claims", "Court Submissions", "Police Reports & Legal Complaints"]
         },
         {
-          "question": "Can you handle debt clearance for foreign entities?",
-          "answer": "Yes, we specialize in debt recovery and clearance services for both local and foreign entities operating in Qatar, utilizing ethical and legally compliant frameworks."
+          "title": "Business & Commercial Documents",
+          "items": ["Company Incorporation Documents", "Commercial Documents", "Shareholder Agreements", "Partnership Agreements", "Employment Contracts", "Labour-Related Documents"]
         },
         {
-          "question": "Do you offer online Hukoomi portal support?",
-          "answer": "Absolutely. We manage all Hukoomi portal requirements, including visa processing, commercial registration renewals, and computer card updates on your behalf."
+          "title": "Government & Official Documents",
+          "items": ["Government Documents", "Ministry Documents", "Immigration & Visa Documents", "Official Applications", "Regulatory Documents", "Supporting Certificates"]
         },
         {
-          "question": "What are the benefits of using Pro services qatar?",
-          "answer": "Outsourcing PRO services saves you time, reduces administrative overhead, ensures 100% compliance with changing labor laws, and expedites all government-related processing."
+          "title": "Financial & Audit Documents",
+          "items": ["Audit Reports", "Financial Statements", "Balance Sheets", "Profit & Loss Statements", "Accounting Documents", "Auditor’s Reports"]
         },
         {
-          "question": "How does Certificate Attestation Qatar work?",
-          "answer": "We collect your documents, process them through the relevant ministries in the country of origin, and finalize the attestation at the Ministry of Foreign Affairs (MOFA) in Qatar."
+          "title": "Medical Documents",
+          "items": ["Medical Reports", "Medical Certificates", "Healthcare Documents"]
+        },
+        {
+          "title": "Technical Documents",
+          "items": ["Technical Reports", "Technical Specifications", "Engineering Documents", "Industry-Related Documents"]
+        },
+        {
+          "title": "Wills, Inheritance & Succession Documents",
+          "items": ["Wills", "Inheritance Documents", "Succession Documents", "Related Legal Documentation"]
+        },
+        {
+          "title": "Additional Document Services",
+          "items": ["Documents for Attestation", "Documents for Notarisation", "Documents for Official Use"]
         }
       ]
     },
+    "process": {
+      "title": "How the Translation Process Works",
+      "subtitle": "From Enquiry to Completed Translation",
+      "desc": "A straightforward process designed to make every translation request simple and efficient.",
+      "steps": [
+        { "title": "Submit Your Document", "desc": "Send the document by WhatsApp, email, online or in person." },
+        { "title": "Document Assessment", "desc": "The document is reviewed for content, page count, urgency and specific requirements." },
+        { "title": "Receive the Quotation", "desc": "A quotation is provided based on the document and required service." },
+        { "title": "Confirm the Request", "desc": "Approve the quotation and submit the required document to proceed." },
+        { "title": "Translation & Quality Review", "desc": "The document is translated and carefully reviewed for accuracy and consistency." },
+        { "title": "Receive the Completed Document", "desc": "The final translation is delivered digitally or physically, as required." }
+      ]
+    },
+    "accepted": {
+      "title": "Translations Accepted By",
+      "subtitle": "Where Our Translated Documents Are Accepted",
+      "desc": "Our translated documents are prepared for use across a variety of official and professional settings.",
+      "items": [
+        "Government Offices",
+        "Courts & Judicial Authorities",
+        "Embassies & Consulates",
+        "Ministries & Public Authorities",
+        "Educational Institutions",
+        "Employers & Businesses",
+        "Banks & Financial Institutions",
+        "Private Organisations"
+      ]
+    },
+    "reviews": {
+      "title": "Customer Reviews",
+      "subtitle": "Hear From Our Clients",
+      "desc": "See what our clients have to say about their experience with our translation services.",
+      "items": [
+        { "name": "Mohammed Al-Kuwari", "quote": "Had my legal documents translated quickly and accurately. Very smooth service from start to finish." },
+        { "name": "Fatima Al-Mansoori", "quote": "I needed my educational certificates translated for submission. The service was professional and the turnaround was quick." },
+        { "name": "Abdulrahman Al-Thani", "quote": "Excellent service for my company documents. Clear communication and accurate translation throughout." },
+        { "name": "Mariam Al-Sulaiti", "quote": "Used the service for personal documents and was very happy with the accuracy and attention to detail." },
+        { "name": "Khalid Al-Hajri", "quote": "My documents for a visa application were handled efficiently. Fast service and very helpful staff." },
+        { "name": "Noora Al-Kaabi", "quote": "Needed a medical report translated urgently. The team understood the requirement and completed it on time." }
+      ]
+    },
     "cta": {
-      "title_1": "Ready For",
-      "title_2": "Expansion?",
-      "desc": "Connect with our corporate specialists today and take the first step towards a compliant and successful business launch in Doha.",
-      "whatsapp": "WHATSAPP SUPPORT"
+      "subtitle": "Don’t Let Translation Delays Hold You Back",
+      "desc": "Get professional document translation with a process designed around your requirements.",
+      "btn": "Get Started Today"
+    },
+    "faq": {
+      "title": "Everything You Need To Know",
+      "items": [
+        { "question": "What types of documents can you get translated?", "answer": "Translation services cover personal, legal, business, government, financial, medical, technical and other official documents." },
+        { "question": "Do you provide certified translation services in Qatar?", "answer": "Yes. Certified translation services are available for documents required for official, legal, government and other formal purposes." },
+        { "question": "Which languages do you translate?", "answer": "Translation services are available in English, Arabic and other languages based on the document and specific requirements." },
+        { "question": "Can you translate documents for government and official submission?", "answer": "Yes. Translated documents can be prepared for submission to government authorities, ministries, courts, embassies and other official organisations." },
+        { "question": "How do I submit a document for translation?", "answer": "Documents can be submitted online, by email or WhatsApp, or directly in person for assessment and quotation." },
+        { "question": "How much does document translation cost?", "answer": "The cost depends on factors such as the document type, number of pages, language, requirements and turnaround time. A quotation is provided after reviewing the document." },
+        { "question": "How long does it take to translate a document?", "answer": "Turnaround time depends on the document, language, volume and requirements. Urgent translation requests can also be accommodated where possible." },
+        { "question": "Can I get both digital and physical copies of the translated document?", "answer": "Yes. Completed translations can be provided digitally or as physical copies, depending on your requirements." },
+        { "question": "Can you help with document attestation and notarisation after translation?", "answer": "Yes. Document-related services such as attestation, notarisation and other business support can be arranged alongside translation services." }
+      ]
     }
   },
   "service_details": {
@@ -251,54 +265,54 @@
   },
   "about": {
     "hero": {
-      "badge": "About Our Company",
+      "badge": "About Tuwa Translation",
       "title_1": "Your Trusted Partner for",
-      "title_2": "Business Success",
-      "desc": "At Tuwa Business Solutions, we are dedicated to simplifying the complex process of business setup and corporate compliance in Qatar. With over 10 years of experience, we provide expert guidance and reliable services to entrepreneurs, SMEs, and large enterprises."
+      "title_2": "Precision Translation",
+      "desc": "At Tuwa, we are dedicated to bridging communication gaps by providing expert, accurate, and certified translation services in Qatar. We handle legal, personal, and business documents with uncompromising quality."
     },
     "mission": {
       "title": "Our Mission",
-      "desc": "To empower businesses and individuals by providing seamless, transparent, and efficient corporate solutions. We strive to handle the bureaucracy and administrative hurdles so our clients can focus on what they do best: growing their business."
+      "desc": "To deliver flawless and certified translation services that empower businesses and individuals to communicate effectively and meet official requirements without delays."
     },
     "vision": {
       "title": "Our Vision",
-      "desc": "To be the leading and most trusted corporate service provider in Qatar, recognized for our uncompromising integrity, innovative solutions, and exceptional client satisfaction across all industries."
+      "desc": "To be the most recognized and reliable translation service provider in Qatar, known for linguistic excellence, confidentiality, and speed."
     },
     "values": {
       "title": "Our Core Values",
       "desc": "The principles that guide our everyday operations and relationships with clients.",
-      "v1": "Trust",
-      "v2": "Professionalism",
+      "v1": "Accuracy",
+      "v2": "Confidentiality",
       "v3": "Reliability",
-      "v4": "Integrity",
-      "v5": "Satisfaction"
+      "v4": "Speed",
+      "v5": "Quality"
     },
     "team": {
-      "title": "Meet the Team Behind Your Success",
-      "desc_1": "At Tuwa Business Solutions, our dedicated team of experienced professionals is committed to delivering reliable, efficient, and customer-focused services. We work together to simplify business processes and provide practical solutions for individuals, entrepreneurs, and companies across Qatar.",
-      "desc_2": "Our team is driven by professionalism, integrity, and excellence. We understand the importance of timely service and accurate documentation, ensuring every client receives personalized support from consultation to completion.",
+      "title": "Meet the Language Experts",
+      "desc_1": "At Tuwa, our dedicated team of experienced language professionals is committed to delivering reliable, efficient, and customer-focused services. We work together to ensure every document is translated with exact terminology and cultural accuracy.",
+      "desc_2": "Our team consists of certified legal translators, industry-specific language specialists, and dedicated proofreaders. We understand the importance of timely service and accurate documentation.",
       "btn": "Work With Us",
       "roles": [
-        "Business Setup Consultants",
-        "PRO & Government Specialists",
         "Certified Legal Translators",
-        "Document Attestation Experts",
-        "Debt Recovery Consultants",
-        "Customer Service Executives",
-        "Operations Team"
+        "Medical Translators",
+        "Technical Translators",
+        "Proofreaders & Editors",
+        "Quality Assurance Specialists",
+        "Project Managers",
+        "Customer Support"
       ]
     },
     "cta": {
       "title": "Experience the Tuwa Difference",
-      "desc": "Join hundreds of satisfied businesses who have trusted us with their corporate needs in Qatar.",
+      "desc": "Join hundreds of satisfied individuals and businesses who trust us with their critical documents.",
       "btn": "Get Started Now"
     }
   },
   "contact": {
     "hero": {
       "title_1": "Let's Start a",
-      "title_2": "Conversation",
-      "desc": "Whether you need to set up a new company, require PRO services, or have a question about legal translation, our team is ready to assist you."
+      "title_2": "Translation Project",
+      "desc": "Whether you need urgent legal translation, business document localization, or have a question about certified translations, our team is ready to assist you."
     },
     "info": {
       "title": "Contact Information",
@@ -317,11 +331,11 @@
       "phone": "Phone Number",
       "email": "Email Address",
       "service": "Interested Service",
-      "s1": "Business Setup",
-      "s2": "PRO Services",
-      "s3": "Legal Translation",
-      "s4": "Document Attestation",
-      "s5": "Other Services",
+      "s1": "Legal Translation",
+      "s2": "Business Translation",
+      "s3": "Medical Translation",
+      "s4": "Personal Documents",
+      "s5": "Technical Translation",
       "message": "Your Message",
       "message_ph": "How can we help you?",
       "btn": "Send Message"

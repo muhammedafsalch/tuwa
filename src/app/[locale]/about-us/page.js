@@ -37,7 +37,7 @@ export default async function AboutPage({ params }) {
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24 pt-32">
       {/* Hero Section */}
-      <section className="container mx-auto px-6 relative z-10">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <Reveal>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 border-primary-500/30">
@@ -55,7 +55,7 @@ export default async function AboutPage({ params }) {
       </section>
 
       {/* Mission & Vision */}
-      <section className="container mx-auto px-6 relative z-10">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
         <div className="grid md:grid-cols-2 gap-8">
           <Reveal delay={0.1}>
             <GlassCard className="h-full p-10 flex flex-col items-start bg-primary-900/10">
@@ -86,7 +86,7 @@ export default async function AboutPage({ params }) {
       {/* Core Values */}
       <section className="relative">
         <div className="absolute inset-0 bg-white/[0.02] border-y border-white/5" />
-        <div className="container mx-auto px-6 py-24 relative z-10">
+        <div className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 py-24 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <Reveal>
               <h2 className="text-3xl lg:text-4xl font-bold mb-4">{dict?.values?.title || "Our Core Values"}</h2>
@@ -114,7 +114,7 @@ export default async function AboutPage({ params }) {
       </section>
 
       {/* Our Team Structure */}
-      <section className="container mx-auto px-6 relative z-10">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <Reveal>
@@ -151,7 +151,7 @@ export default async function AboutPage({ params }) {
       </section>
 
       {/* CTA */}
-      <section className="container mx-auto px-6 relative z-10">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
         <GlassCard className="bg-primary-900/40 border-primary-500/30 text-center py-16 px-6">
           <Reveal>
             <h2 className="text-3xl font-bold text-white mb-6">{dict?.cta?.title || "Experience the Tuwa Difference"}</h2>

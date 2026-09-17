@@ -33,7 +33,7 @@ export default async function ContactPage({ params }) {
   return (
     <div className="flex flex-col pb-24 pt-32">
       {/* Header */}
-      <section className="container mx-auto px-6 relative z-10 mb-16">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10 mb-16">
         <div className="max-w-3xl">
           <Reveal>
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
@@ -47,7 +47,7 @@ export default async function ContactPage({ params }) {
         </div>
       </section>
 
-      <section className="container mx-auto px-6 relative z-10">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
         <div className="grid lg:grid-cols-5 gap-12">
           
           {/* Contact Info */}
@@ -178,7 +178,7 @@ export default async function ContactPage({ params }) {
       </section>
       
       {/* Google Maps Placeholder */}
-      <section className="container mx-auto px-6 relative z-10 mt-16">
+      <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10 mt-16">
         <Reveal delay={0.3}>
           <GlassCard className="!p-2 h-[400px] flex items-center justify-center overflow-hidden">
             <div className="w-full h-full bg-white/5 rounded-xl flex items-center justify-center flex-col gap-4">
