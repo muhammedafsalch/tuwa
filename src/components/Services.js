@@ -19,25 +19,29 @@ const services = [
     title: 'Debt clearance qatar',
     icon: <BadgeCheck className="w-8 h-8" />,
     desc: 'Strategic financial and legal support for debt settlement, bank clearances, and commercial liability resolution.',
-    color: 'bg-primary'
+    color: 'bg-primary',
+    href: '/services/debt-recovery-agency-in-qatar'
   },
   {
     title: 'Company formation qatar',
     icon: <BriefcaseBusiness className="w-8 h-8" />,
     desc: 'Seamless business setup, LLC formation, and commercial license acquisition in Doha.',
-    color: 'bg-primary'
+    color: 'bg-primary',
+    href: '/services/business-setup-agency-in-qatar'
   },
   {
     title: 'PRO Services Qatar',
     icon: <Users2 className="w-8 h-8" />,
     desc: 'Complete PRO solutions including visa processing, license renewals, and government relations.',
-    color: 'bg-primary'
+    color: 'bg-primary',
+    href: '/services/pro-services-company-in-qatar'
   },
   {
     title: 'Legal Translation services Qatar',
     icon: <FileText className="w-8 h-8" />,
     desc: 'Certified and court-approved translations for all legal, medical, and commercial documents.',
-    color: 'bg-primary'
+    color: 'bg-primary',
+    href: '/services/legal-translation-services-in-qatar'
   },
   {
     title: 'Hukoomi services qatar',
@@ -100,35 +104,49 @@ const Services = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((srv, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
-              <div 
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="cursor-pointer group bg-white/5 rounded-4xl p-10 shadow-premium hover:shadow-premium-hover transition-soft border border-white/5 flex flex-col h-full relative overflow-hidden"
-              >
-                {/* Hover Background Accent */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-[100px] transition-all duration-500 group-hover:bg-secondary/10"></div>
-                
-                <div className={`w-20 h-20 rounded-2xl bg-primary border border-white/10 text-secondary flex items-center justify-center mb-10 shadow-xl group-hover:scale-110 group-hover:bg-secondary group-hover:text-primary transition-all duration-500`}>
-                  {srv.icon}
-                </div>
-                
-                <h4 className="text-2xl font-bold text-white mb-6 group-hover:text-secondary transition-colors uppercase tracking-tight">{srv.title}</h4>
-                <p className="text-gray-400 leading-relaxed mb-10 flex-grow text-lg">
-                  {srv.desc}
-                </p>
-                
-                <button 
+              {srv.href ? (
+                <Link href={srv.href} className="block h-full group">
+                  <div className="cursor-pointer bg-white/5 rounded-4xl p-10 shadow-premium hover:shadow-premium-hover transition-soft border border-white/5 flex flex-col h-full relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-[100px] transition-all duration-500 group-hover:bg-secondary/10"></div>
+                    <div className="w-20 h-20 rounded-2xl bg-primary border border-white/10 text-secondary flex items-center justify-center mb-10 shadow-xl group-hover:scale-110 group-hover:bg-secondary group-hover:text-primary transition-all duration-500">
+                      {srv.icon}
+                    </div>
+                    <h4 className="text-2xl font-bold text-white mb-6 group-hover:text-secondary transition-colors uppercase tracking-tight">{srv.title}</h4>
+                    <p className="text-gray-400 leading-relaxed mb-10 flex-grow text-lg">
+                      {srv.desc}
+                    </p>
+                    <span className="mt-auto flex items-center justify-center bg-white/10 hover:bg-secondary text-white hover:text-primary transition-all duration-300 font-bold text-sm uppercase tracking-widest py-4 px-6 rounded-xl group/btn relative z-10 w-full cursor-pointer">
+                      Explore <ChevronRight className="w-5 h-5 ml-2 group-hover/btn:translate-x-2 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              ) : (
+                <div 
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="mt-auto flex items-center justify-center bg-white/10 hover:bg-secondary text-white hover:text-primary transition-all duration-300 font-bold text-sm uppercase tracking-widest py-4 px-6 rounded-xl group/btn relative z-10 w-full cursor-pointer"
+                  className="cursor-pointer group bg-white/5 rounded-4xl p-10 shadow-premium hover:shadow-premium-hover transition-soft border border-white/5 flex flex-col h-full relative overflow-hidden"
                 >
-                  Explore <ChevronRight className="w-5 h-5 ml-2 group-hover/btn:translate-x-2 transition-transform" />
-                </button>
-              </div>
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-[100px] transition-all duration-500 group-hover:bg-secondary/10"></div>
+                  <div className={`w-20 h-20 rounded-2xl bg-primary border border-white/10 text-secondary flex items-center justify-center mb-10 shadow-xl group-hover:scale-110 group-hover:bg-secondary group-hover:text-primary transition-all duration-500`}>
+                    {srv.icon}
+                  </div>
+                  <h4 className="text-2xl font-bold text-white mb-6 group-hover:text-secondary transition-colors uppercase tracking-tight">{srv.title}</h4>
+                  <p className="text-gray-400 leading-relaxed mb-10 flex-grow text-lg">
+                    {srv.desc}
+                  </p>
+                  <button 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="mt-auto flex items-center justify-center bg-white/10 hover:bg-secondary text-white hover:text-primary transition-all duration-300 font-bold text-sm uppercase tracking-widest py-4 px-6 rounded-xl group/btn relative z-10 w-full cursor-pointer"
+                  >
+                    Explore <ChevronRight className="w-5 h-5 ml-2 group-hover/btn:translate-x-2 transition-transform" />
+                  </button>
+                </div>
+              )}
             </FadeIn>
           ))}
         </div>

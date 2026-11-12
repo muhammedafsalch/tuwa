@@ -15,7 +15,7 @@ export default function Footer({ dict, locale }) {
           
           {/* Company Info */}
           <div className="flex flex-col gap-6">
-            <Link href="/" className="flex items-center gap-2 mb-2">
+            <Link href={`/${locale}`} className="flex items-center gap-2 mb-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className="bg-white px-3 py-1 rounded-xl flex items-center justify-center h-14 sm:h-16 w-[150px] sm:w-[180px] overflow-hidden">
                 <img 
@@ -73,16 +73,16 @@ export default function Footer({ dict, locale }) {
             </h4>
             <ul className="flex flex-col gap-4">
               {[
-                dict?.services_list_1 || 'Business Setup Qatar',
-                dict?.services_list_2 || 'PRO Services',
-                dict?.services_list_3 || 'Certified Legal Translation',
-                dict?.services_list_4 || 'Document Attestation',
-                dict?.services_list_5 || 'Debt Recovery'
+                { name: dict?.services_list_1 || 'Business Setup Qatar', href: `/${locale}/services/business-setup-agency-in-qatar` },
+                { name: dict?.services_list_2 || 'PRO Services', href: `/${locale}/services/pro-services-company-in-qatar` },
+                { name: dict?.services_list_3 || 'Certified Legal Translation', href: `/${locale}/services/legal-translation-services-in-qatar` },
+                { name: dict?.services_list_4 || 'Document Attestation', href: `/${locale}/services/document-attestation` },
+                { name: dict?.services_list_5 || 'Debt Recovery', href: `/${locale}/services/debt-recovery-agency-in-qatar` }
               ].map((item) => (
-                <li key={item} className="flex items-center gap-3">
+                <li key={item.name} className="flex items-center gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-gray-600 shrink-0"></div>
-                  <Link href={`/${locale}/services`} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
-                    {item}
+                  <Link href={item.href} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -98,15 +98,21 @@ export default function Footer({ dict, locale }) {
             <ul className="flex flex-col gap-5">
               <li className="flex items-start gap-3">
                 <MapPin className="text-primary-500 shrink-0 mt-0.5" size={18} />
-                <span className="text-gray-400 text-sm leading-relaxed">{dict?.address || "Matar Qadeem Street, Doha, Qatar"}</span>
+                <a href="https://maps.google.com/?q=Matar+Qadeem+Street,+Doha,+Qatar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-400 text-sm leading-relaxed transition-colors">
+                  {dict?.address || "Matar Qadeem Street, Doha, Qatar"}
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="text-primary-500 shrink-0" size={18} />
-                <span className="text-gray-400 text-sm">+974 7732 3214</span>
+                <a href="tel:+97477323214" className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
+                  +974 7732 3214
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="text-primary-500 shrink-0" size={18} />
-                <span className="text-gray-400 text-sm">info@tuwabusiness.com</span>
+                <a href="mailto:info@tuwabusiness.com" className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
+                  info@tuwabusiness.com
+                </a>
               </li>
             </ul>
           </div>

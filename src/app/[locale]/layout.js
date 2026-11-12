@@ -1,6 +1,7 @@
 import "../globals.css";
 import { Poppins, Anek_Malayalam, Tajawal } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppWidget from "@/components/ui/WhatsAppWidget";
@@ -31,8 +32,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Tuwa Business Solutions",
-  "url": "https://tuwabusiness.com",
-  "logo": "https://tuwabusiness.com/new%20tuwa%20logo.png",
+  "url": "https://www.tuwabusiness.com",
+  "logo": "https://www.tuwabusiness.com/new%20tuwa%20logo.png",
   "description": "Your Trusted Partner for Business Setup, PRO Services & Corporate Solutions in Qatar. Specialists in Company Formation, Debt Clearance, Translation Services, and more.",
   "address": {
     "@type": "PostalAddress",
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    metadataBase: new URL('https://tuwabusiness.com'),
+    metadataBase: new URL('https://www.tuwabusiness.com'),
     title: {
       template: "%s | Tuwa Business Solutions",
       default: title,
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: title,
       description: description,
-      url: `https://tuwabusiness.com/${locale}`,
+      url: `https://www.tuwabusiness.com/${locale}`,
       siteName: "Tuwa Business Solutions",
       locale: locale === 'ar' ? 'ar_QA' : locale === 'ml' ? 'ml_IN' : 'en_US',
       type: "website",
@@ -93,12 +94,12 @@ export async function generateMetadata({ params }) {
       images: ['/og-image.png'],
     },
     alternates: {
-      canonical: `https://tuwabusiness.com/${locale}`,
+      canonical: `https://www.tuwabusiness.com/${locale}`,
       languages: {
-        'en': 'https://tuwabusiness.com/en',
-        'ar': 'https://tuwabusiness.com/ar',
-        'ml': 'https://tuwabusiness.com/ml',
-        'x-default': 'https://tuwabusiness.com/en',
+        'en': 'https://www.tuwabusiness.com/en',
+        'ar': 'https://www.tuwabusiness.com/ar',
+        'ml': 'https://www.tuwabusiness.com/ml',
+        'x-default': 'https://www.tuwabusiness.com/en',
       },
     },
     robots: {
@@ -123,6 +124,7 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={locale} dir={dir} className="scroll-smooth">
       <body className={`${fontClass} antialiased bg-[#070B17] text-white w-full relative min-h-screen flex flex-col`}>
+        <GoogleTagManager gtmId="GTM-W9LR48DR" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -135,7 +137,7 @@ export default async function RootLayout({ children, params }) {
           <div className="gradient-blob bg-accent-500/10 w-[800px] h-[800px] bottom-[-200px] right-[-200px] animation-delay-2000" />
         </div>
 
-        <Navbar dict={dict.navbar} locale={locale} />
+        <Navbar dict={dict.navbar} servicesDict={dict.home?.services} locale={locale} />
         <main className="flex-grow">
           {children}
         </main>

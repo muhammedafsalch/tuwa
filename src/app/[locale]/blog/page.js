@@ -11,8 +11,8 @@ export async function generateMetadata({ params }) {
   const dictObj = await getDictionary(locale);
   const dict = dictObj['blog']?.metadata;
   
-  const title = dict?.title || "Blog | Tuwa Business Solutions";
-  const description = dict?.description || "Insights, guides, and news about business setup, PRO services, and corporate landscape in Qatar.";
+  const title = dict?.title || "Qatar Business Blog | Tuwa Business Solutions";
+  const description = dict?.description || "Explore expert insights, guides and updates on business setup, licensing, PRO services, legal translation, attestation and more in Qatar.";
   
   return {
     title,
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://tuwabusiness.com/${locale}/blog`
+      url: `https://www.tuwabusiness.com/${locale}/blog`
     }
   };
 }
@@ -89,6 +89,67 @@ export default async function BlogListingPage({ params }) {
         <div className="mt-16 flex justify-center">
            <Button variant="outline">{dict?.load_more || "Load More Articles"}</Button>
         </div>
+
+        {/* Popular Searches */}
+        <Reveal delay={0.3}>
+          <div className="mt-16 pt-8 border-t border-white/10 max-w-4xl mx-auto">
+            <h4 className="text-base font-bold uppercase tracking-wider text-primary-400 mb-3">
+              POPULAR SEARCHES
+            </h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              {[
+                {
+                  text: "Legal translation in Qatar",
+                  href: `/${locale}/services/legal-translation-services-in-qatar/`,
+                },
+                {
+                  text: "Legal translation services in Qatar",
+                  href: `/${locale}/services/legal-translation-services-in-qatar/`,
+                },
+                {
+                  text: "Business setup in Qatar",
+                  href: `/${locale}/services/business-setup-agency-in-qatar/`,
+                },
+                {
+                  text: "Business setup agency in Qatar",
+                  href: `/${locale}/services/business-setup-agency-in-qatar/`,
+                },
+                {
+                  text: "Company formation in Qatar",
+                  href: `/${locale}/services/business-setup-agency-in-qatar/`,
+                },
+                {
+                  text: "Debt recovery in Qatar",
+                  href: `/${locale}/services/debt-recovery-agency-in-qatar/`,
+                },
+                {
+                  text: "Debt recovery agency in Qatar",
+                  href: `/${locale}/services/debt-recovery-agency-in-qatar/`,
+                },
+                {
+                  text: "PRO services in Qatar",
+                  href: `/${locale}/services/pro-services-company-in-qatar/`,
+                },
+                {
+                  text: "PRO services company in Qatar",
+                  href: `/${locale}/services/pro-services-company-in-qatar/`,
+                },
+              ].map((item, index, arr) => (
+                <span key={index}>
+                  <Link
+                    href={item.href}
+                    className="text-primary-400 hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    {item.text}
+                  </Link>
+                  {index < arr.length - 1 && (
+                    <span className="text-gray-500 mx-2 select-none">|</span>
+                  )}
+                </span>
+              ))}
+            </p>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

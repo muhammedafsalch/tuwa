@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://tuwabusiness.com/${locale}/our-process`
+      url: `https://www.tuwabusiness.com/${locale}/our-process`
     }
   };
 }

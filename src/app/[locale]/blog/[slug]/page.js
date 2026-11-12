@@ -12,6 +12,7 @@ export async function generateStaticParams() {
     "importance-of-certified-translation",
     "document-attestation-process",
     "debt-recovery-solutions",
+    "moph-registration-guide",
     "moph-watheq-registration"
   ];
   return slugs.map((slug) => ({
@@ -21,15 +22,25 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
-  const title = resolvedParams.slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const { locale = 'en', slug } = resolvedParams;
+  const dictObj = await getDictionary(locale);
+  const blogContent = dictObj?.blog_details?.content || {};
+  const post = blogContent[slug] 
+    || (slug === 'moph-registration-guide' ? blogContent['moph-watheq-registration'] : null)
+    || (slug === 'moph-watheq-registration' ? blogContent['moph-registration-guide'] : null);
+
+  const title = post?.title || slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   return {
     title: `${title} | Tuwa Business Blog`,
     description: `Read the latest insights and expert guides on ${title} in Qatar by Tuwa Business Solutions. Your trusted corporate partner.`,
     keywords: `${title}, Business Setup Qatar, PRO Services Qatar, Company Formation Qatar, Corporate Guide Doha`,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/blog/${slug}`,
+    },
     openGraph: {
       title: `${title} | Tuwa Business Blog`,
       description: `Read the latest insights and expert guides on ${title} in Qatar.`,
-      url: `https://tuwabusiness.com/blog/${resolvedParams.slug}`,
+      url: `https://www.tuwabusiness.com/${locale}/blog/${slug}`,
     }
   };
 }
@@ -41,7 +52,10 @@ export default async function BlogPostPage({ params }) {
   const dict = dictObj.blog_details;
   const blogContent = dict?.content || {};
   
-  const post = blogContent[slug] || {
+  const post = blogContent[slug] 
+    || (slug === 'moph-registration-guide' ? blogContent['moph-watheq-registration'] : null)
+    || (slug === 'moph-watheq-registration' ? blogContent['moph-registration-guide'] : null)
+    || {
     title: slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
     date: "Recent",
     author: "Tuwa Team",
@@ -49,9 +63,58 @@ export default async function BlogPostPage({ params }) {
     content: `<p class="lead text-xl text-gray-300">Content for this article is being updated. Please check back later.</p>`
   };
 
-  // Select two random articles for the "You may also like" section
-  const allSlugs = Object.keys(blogContent).filter(s => s !== slug);
-  const relatedSlugs = allSlugs.sort(() => 0.5 - Math.random()).slice(0, 2);
+  // Select two articles for the "You may also like" section
+  const canonicalSlugs = [
+    "start-a-company-in-qatar",
+    "business-licensing-guide",
+    "importance-of-certified-translation",
+    "document-attestation-process",
+    "debt-recovery-solutions",
+    "moph-registration-guide"
+  ];
+  const relatedSlugs = canonicalSlugs
+    .filter(s => s !== slug && !(slug === 'moph-watheq-registration' && s === 'moph-registration-guide'))
+    .sort(() => 0.5 - Math.random())
+    .slice(0, 2);
+
+  const popularSearches = [
+    {
+      text: "Legal translation in Qatar",
+      href: `/${locale}/services/legal-translation-services-in-qatar/`,
+    },
+    {
+      text: "Legal translation services in Qatar",
+      href: `/${locale}/services/legal-translation-services-in-qatar/`,
+    },
+    {
+      text: "Business setup in Qatar",
+      href: `/${locale}/services/business-setup-agency-in-qatar/`,
+    },
+    {
+      text: "Business setup agency in Qatar",
+      href: `/${locale}/services/business-setup-agency-in-qatar/`,
+    },
+    {
+      text: "Company formation in Qatar",
+      href: `/${locale}/services/business-setup-agency-in-qatar/`,
+    },
+    {
+      text: "Debt recovery in Qatar",
+      href: `/${locale}/services/debt-recovery-agency-in-qatar/`,
+    },
+    {
+      text: "Debt recovery agency in Qatar",
+      href: `/${locale}/services/debt-recovery-agency-in-qatar/`,
+    },
+    {
+      text: "PRO services in Qatar",
+      href: `/${locale}/services/pro-services-company-in-qatar/`,
+    },
+    {
+      text: "PRO services company in Qatar",
+      href: `/${locale}/services/pro-services-company-in-qatar/`,
+    },
+  ];
 
   return (
     <div className="flex flex-col pb-24 pt-32">
@@ -132,6 +195,30 @@ export default async function BlogPostPage({ params }) {
             <h3 className="text-3xl font-bold text-white mb-4">{dict?.cta_title || "Need help with your business?"}</h3>
             <p className="text-gray-300 mb-8 max-w-2xl mx-auto">{dict?.cta_desc || "Get in touch with our experts today for a free consultation and personalized roadmap for your corporate needs in Qatar."}</p>
             <Button href={`/${locale}/request-quote`} variant="primary">{dict?.cta_btn || "Request a Free Consultation"}</Button>
+          </div>
+        </Reveal>
+
+        {/* Popular Searches */}
+        <Reveal delay={0.6}>
+          <div className="mt-16 pt-8 border-t border-white/10">
+            <h4 className="text-base font-bold uppercase tracking-wider text-primary-400 mb-3">
+              POPULAR SEARCHES
+            </h4>
+            <p className="text-sm leading-relaxed text-gray-400">
+              {popularSearches.map((item, index) => (
+                <span key={index}>
+                  <Link
+                    href={item.href}
+                    className="text-primary-400 hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    {item.text}
+                  </Link>
+                  {index < popularSearches.length - 1 && (
+                    <span className="text-gray-500 mx-2 select-none">|</span>
+                  )}
+                </span>
+              ))}
+            </p>
           </div>
         </Reveal>
       </section>

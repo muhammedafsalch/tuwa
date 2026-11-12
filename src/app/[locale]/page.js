@@ -72,9 +72,9 @@ export default async function Home({ params }) {
                   <div className="absolute inset-0 bg-primary-600/20 rounded-full blur-3xl animate-pulse" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/hero.png" 
+                    src="/images/home_hero_minimal.jpg" 
                     alt="Tuwa Corporate Solutions" 
-                    className="relative z-10 w-full h-full object-contain animate-float drop-shadow-2xl"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] animate-float drop-shadow-2xl border border-white/10"
                   />
                   
                   {/* Floating Elements */}
@@ -130,7 +130,7 @@ export default async function Home({ params }) {
       </section>
 
       {/* Services Overview */}
-      <section id="services" className="container mx-auto px-6 relative z-10">
+      <section id="services" className="container mx-auto px-6 relative z-10 scroll-mt-28">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <Reveal>
             <h2 className="text-3xl lg:text-5xl font-bold mb-6">{dict?.services?.title || "Our Services"}</h2>
@@ -140,25 +140,29 @@ export default async function Home({ params }) {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { title: dict?.services?.s1?.title || "Business Setup", icon: Building2, desc: dict?.services?.s1?.desc || "End-to-end company formation and registration services.", slug: 'business-setup' },
-            { title: dict?.services?.s2?.title || "PRO Services", icon: Users, desc: dict?.services?.s2?.desc || "Government liaison and documentation processing.", slug: 'pro-services' },
-            { title: dict?.services?.s3?.title || "Legal Translation", icon: FileText, desc: dict?.services?.s3?.desc || "Certified legal translation for all official documents.", slug: 'legal-translation' },
+            { title: dict?.services?.s1?.title || "Business Setup", icon: Building2, desc: dict?.services?.s1?.desc || "End-to-end company formation and registration services.", slug: 'business-setup-agency-in-qatar' },
+            { title: dict?.services?.s2?.title || "PRO Services", icon: Users, desc: dict?.services?.s2?.desc || "Government liaison and documentation processing.", slug: 'pro-services-company-in-qatar' },
+            { title: dict?.services?.s3?.title || "Legal Translation", icon: FileText, desc: dict?.services?.s3?.desc || "Certified legal translation for all official documents.", slug: 'legal-translation-services-in-qatar' },
             { title: dict?.services?.s4?.title || "Document Attestation", icon: ShieldCheck, desc: dict?.services?.s4?.desc || "Fast and reliable attestation from relevant ministries.", slug: 'document-attestation' },
-            { title: dict?.services?.s5?.title || "Debt Recovery", icon: TrendingUp, desc: dict?.services?.s5?.desc || "Professional and compliant debt clearance services.", slug: 'debt-recovery' },
+            { title: dict?.services?.s5?.title || "Debt Recovery", icon: TrendingUp, desc: dict?.services?.s5?.desc || "Professional and compliant debt clearance services.", slug: 'debt-recovery-agency-in-qatar' },
             { title: dict?.services?.s6?.title || "Immigration Services", icon: Briefcase, desc: dict?.services?.s6?.desc || "Visa processing, renewals, and labour services.", slug: 'immigration-services' },
           ].map((service, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <GlassCard className="group h-full flex flex-col">
-                <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6 group-hover:scale-110 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
-                  <service.icon size={24} />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary-400 transition-colors">{service.title}</h3>
-                <p className="text-gray-400 mb-6 flex-grow">{service.desc}</p>
-                <Link href={`/${locale}/services/${service.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-primary-400 hover:text-white transition-colors mt-auto">
-                  {dict?.services?.learn_more || "Learn More"} <ArrowRight size={16} />
+            <div key={service.slug} id={service.slug} className="scroll-mt-28 h-full">
+              <Reveal delay={i * 0.1} fullHeight>
+                <Link href={`/${locale}/services/${service.slug}`} className="block h-full group">
+                  <GlassCard className="h-full flex flex-col cursor-pointer hover:border-primary-500/30 hover:bg-white/[0.03] transition-all">
+                    <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6 group-hover:scale-110 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
+                      <service.icon size={24} />
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary-400 transition-colors">{service.title}</h3>
+                    <p className="text-gray-400 mb-6 flex-grow">{service.desc}</p>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary-400 group-hover:text-white transition-colors mt-auto">
+                      {dict?.services?.learn_more || "Learn More"} <ArrowRight size={16} />
+                    </span>
+                  </GlassCard>
                 </Link>
-              </GlassCard>
-            </Reveal>
+              </Reveal>
+            </div>
           ))}
         </div>
         <div className="mt-12 text-center">

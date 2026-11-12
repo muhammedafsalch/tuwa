@@ -6,6 +6,6 @@ export default function robots() {
       allow: '/',
       disallow: ['/private/', '/api/'],
     },
-    sitemap: 'https://tuwabusiness.com/sitemap.xml',
+    sitemap: 'https://www.tuwabusiness.com/sitemap.xml',
   }
 }

@@ -14,8 +14,8 @@ export async function generateMetadata({ params }) {
   const dictObj = await getDictionary(locale);
   const dict = dictObj['about']?.metadata;
   
-  const title = dict?.title || "About Us";
-  const description = dict?.description || "Learn more about Tuwa Business Solutions, Qatar";
+  const title = dict?.title || "About Us | Tuwa Business Solutions Qatar";
+  const description = dict?.description || "Learn about Tuwa Business Solutions, your trusted partner for business setup, PRO services, legal translation and corporate solutions in Qatar.";
   
   return {
     title,
@@ -23,7 +23,10 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://tuwabusiness.com/${locale}/about-us`
+      url: `https://www.tuwabusiness.com/${locale}/about-us`
+    },
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/about-us`
     }
   };
 }

@@ -5,13 +5,22 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Clock, FileText, CheckSquare } from "lucide-react";
 import { getDictionary } from "@/i18n/getDictionary";
 
+import LegalTranslationPage from "../legal-translation-services-in-qatar/page";
+import BusinessSetupPage from "../business-setup-agency-in-qatar/page";
+import DebtRecoveryAgencyPage from "../debt-recovery-agency-in-qatar/page";
+import ProServicesPage from "../pro-services-company-in-qatar/page";
+
 export async function generateStaticParams() {
   const services = [
     "business-setup",
+    "business-setup-agency-in-qatar",
     "pro-services",
+    "pro-services-company-in-qatar",
     "legal-translation",
+    "legal-translation-services-in-qatar",
     "document-attestation",
     "debt-recovery",
+    "debt-recovery-agency-in-qatar",
     "immigration-services"
   ];
   return services.map((service) => ({
@@ -21,6 +30,39 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
+  if (resolvedParams.service === 'business-setup' || resolvedParams.service === 'business-setup-agency-in-qatar') {
+    return {
+      title: "Business Setup in Qatar | Company Formation Services",
+      description: "Business setup in Qatar with support for company formation, registration, licensing, approvals and other business setup requirements.",
+      alternates: {
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/business-setup-agency-in-qatar`
+      }
+    };
+  }
+  if (resolvedParams.service === 'pro-services' || resolvedParams.service === 'pro-services-company-in-qatar') {
+    return {
+      title: "PRO Services in Qatar | Tuwa Business",
+      description: "Get reliable PRO services in Qatar with Tuwa Business. We handle company documentation, government approvals, licence renewals and Qatar visa procedures.",
+      alternates: {
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/pro-services-company-in-qatar`
+      }
+    };
+  }
+  if (resolvedParams.service === 'legal-translation' || resolvedParams.service === 'legal-translation-services-in-qatar') {
+    return {
+      title: "Certified Legal Translation Services in Qatar | Tuwa Business",
+      description: "Need legal translation services in Qatar? Get accurate translations for legal, personal, business, and official documents, tailored to your requirements.",
+    };
+  }
+  if (resolvedParams.service === 'debt-recovery' || resolvedParams.service === 'debt-recovery-agency-in-qatar') {
+    return {
+      title: "Debt Recovery Agency in Qatar | Tuwa Business Services",
+      description: "Looking for a debt recovery agency in Qatar? Tuwa Business Services helps businesses recover unpaid invoices and outstanding commercial debts.",
+      alternates: {
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/debt-recovery-agency-in-qatar`
+      }
+    };
+  }
   const title = resolvedParams.service.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   return {
     title: `${title} Services`,
@@ -29,7 +71,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: `${title} Services in Qatar | Tuwa Business Solutions`,
       description: `Expert ${title} services in Qatar. We provide end-to-end corporate solutions, ensuring 100% compliance.`,
-      url: `https://tuwabusiness.com/services/${resolvedParams.service}`,
+      url: `https://www.tuwabusiness.com/services/${resolvedParams.service}`,
     }
   };
 }
@@ -37,6 +79,67 @@ export async function generateMetadata({ params }) {
 export default async function ServiceDetailsPage({ params }) {
   const resolvedParams = await params;
   const { locale, service } = resolvedParams;
+
+  if (service === 'business-setup' || service === 'business-setup-agency-in-qatar') {
+    return (
+      <>
+        {service === 'business-setup' && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.location.replace('/${locale}/services/business-setup-agency-in-qatar/');`
+            }}
+          />
+        )}
+        <BusinessSetupPage params={params} />
+      </>
+    );
+  }
+
+  if (service === 'pro-services' || service === 'pro-services-company-in-qatar') {
+    return (
+      <>
+        {service === 'pro-services' && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.location.replace('/${locale}/services/pro-services-company-in-qatar/');`
+            }}
+          />
+        )}
+        <ProServicesPage params={params} />
+      </>
+    );
+  }
+
+  if (service === 'legal-translation' || service === 'legal-translation-services-in-qatar') {
+    return (
+      <>
+        {service === 'legal-translation' && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.location.replace('/${locale}/services/legal-translation-services-in-qatar/');`
+            }}
+          />
+        )}
+        <LegalTranslationPage params={params} />
+      </>
+    );
+  }
+
+  if (service === 'debt-recovery' || service === 'debt-recovery-agency-in-qatar') {
+    return (
+      <>
+        {service === 'debt-recovery' && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.location.replace('/${locale}/services/debt-recovery-agency-in-qatar/');`
+            }}
+          />
+        )}
+        <DebtRecoveryAgencyPage params={params} />
+      </>
+    );
+  }
+
   const dictObj = await getDictionary(locale);
   const dict = dictObj.service_details;
   
@@ -50,7 +153,7 @@ export default async function ServiceDetailsPage({ params }) {
   return (
     <div className="flex flex-col pb-24 pt-32">
       <section className="container mx-auto px-6 relative z-10 mb-16">
-        <Link href={`/${locale}/#services`} className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
+        <Link href={`/${locale}/services`} className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
            <ArrowLeft size={16} /> {dict?.back_to_services || "Back to Services"}
         </Link>
         

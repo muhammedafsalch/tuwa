@@ -1,13 +1,13 @@
 export const dynamic = 'force-static';
 export default function sitemap() {
-  const baseUrl = 'https://tuwabusiness.com';
+  const baseUrl = 'https://www.tuwabusiness.com';
 
   const services = [
-    "business-setup",
-    "pro-services",
-    "legal-translation",
+    "business-setup-agency-in-qatar",
+    "pro-services-company-in-qatar",
+    "legal-translation-services-in-qatar",
     "document-attestation",
-    "debt-recovery",
+    "debt-recovery-agency-in-qatar",
     "immigration-services"
   ];
 
@@ -17,6 +17,7 @@ export default function sitemap() {
     "importance-of-certified-translation",
     "document-attestation-process",
     "debt-recovery-solutions",
+    "moph-registration-guide",
     "moph-watheq-registration"
   ];
 
