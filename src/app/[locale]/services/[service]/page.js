@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
       title: "Business Setup in Qatar | Company Formation Services",
       description: "Business setup in Qatar with support for company formation, registration, licensing, approvals and other business setup requirements.",
       alternates: {
-        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/business-setup-agency-in-qatar`
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/business-setup-agency-in-qatar/`
       }
     };
   }
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }) {
       title: "PRO Services in Qatar | Tuwa Business",
       description: "Get reliable PRO services in Qatar with Tuwa Business. We handle company documentation, government approvals, licence renewals and Qatar visa procedures.",
       alternates: {
-        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/pro-services-company-in-qatar`
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/pro-services-company-in-qatar/`
       }
     };
   }
@@ -52,6 +52,9 @@ export async function generateMetadata({ params }) {
     return {
       title: "Certified Legal Translation Services in Qatar | Tuwa Business",
       description: "Need legal translation services in Qatar? Get accurate translations for legal, personal, business, and official documents, tailored to your requirements.",
+      alternates: {
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/legal-translation-services-in-qatar/`
+      }
     };
   }
   if (resolvedParams.service === 'debt-recovery' || resolvedParams.service === 'debt-recovery-agency-in-qatar') {
@@ -59,7 +62,7 @@ export async function generateMetadata({ params }) {
       title: "Debt Recovery Agency in Qatar | Tuwa Business Services",
       description: "Looking for a debt recovery agency in Qatar? Tuwa Business Services helps businesses recover unpaid invoices and outstanding commercial debts.",
       alternates: {
-        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/debt-recovery-agency-in-qatar`
+        canonical: `https://www.tuwabusiness.com/${resolvedParams.locale || 'en'}/services/debt-recovery-agency-in-qatar/`
       }
     };
   }

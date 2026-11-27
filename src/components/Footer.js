@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer({ dict, locale }) {
   const currentYear = new Date().getFullYear();
@@ -29,14 +29,32 @@ export default function Footer({ dict, locale }) {
               {dict?.description || "Trusted. Professional. Reliable. Empowering entrepreneurs, startups, and enterprises to establish and grow in Qatar with expert corporate solutions."}
             </p>
             <div className="flex gap-4">
-              <a href="https://www.facebook.com/tuwatranslations?mibextid=wwXIfr&rdid=w8KphFF9GGaHn1IW&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18jKzVfiWK%2F%3Fmibextid%3DwwXIfr#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#1877F2] transition-all">
+              <a 
+                href="https://www.facebook.com/tuwatranslations/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Facebook"
+                className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#1877F2] transition-all"
+              >
                 <Facebook size={18} />
               </a>
-              <a href="https://www.instagram.com/tuwa.translations?igsh=ajBjc2Y3NTkyNWNy&utm_source=qr" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#E4405F] transition-all">
+              <a 
+                href="https://www.instagram.com/tuwa.business_services/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Instagram"
+                className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#E4405F] transition-all"
+              >
                 <Instagram size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-primary-500/20 transition-all">
-                <Linkedin size={18} />
+              <a 
+                href="https://www.youtube.com/@TUWATRANSLATIONS" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="YouTube"
+                className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#FF0000] transition-all"
+              >
+                <Youtube size={18} />
               </a>
             </div>
           </div>

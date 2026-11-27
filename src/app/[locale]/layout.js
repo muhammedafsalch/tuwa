@@ -46,7 +46,12 @@ const organizationSchema = {
     "telephone": "+974 7732 3214",
     "email": "info@tuwabusiness.com",
     "contactType": "customer service"
-  }
+  },
+  "sameAs": [
+    "https://www.facebook.com/tuwatranslations/",
+    "https://www.instagram.com/tuwa.business_services/",
+    "https://www.youtube.com/@TUWATRANSLATIONS"
+  ]
 };
 
 export async function generateMetadata({ params }) {
@@ -94,12 +99,12 @@ export async function generateMetadata({ params }) {
       images: ['/og-image.png'],
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}`,
+      canonical: `https://www.tuwabusiness.com/${locale}/`,
       languages: {
-        'en': 'https://www.tuwabusiness.com/en',
-        'ar': 'https://www.tuwabusiness.com/ar',
-        'ml': 'https://www.tuwabusiness.com/ml',
-        'x-default': 'https://www.tuwabusiness.com/en',
+        'en': 'https://www.tuwabusiness.com/en/',
+        'ar': 'https://www.tuwabusiness.com/ar/',
+        'ml': 'https://www.tuwabusiness.com/ml/',
+        'x-default': 'https://www.tuwabusiness.com/en/',
       },
     },
     robots: {

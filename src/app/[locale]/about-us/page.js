@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
       url: `https://www.tuwabusiness.com/${locale}/about-us`
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/about-us`
+      canonical: `https://www.tuwabusiness.com/${locale}/about-us/`
     }
   };
 }

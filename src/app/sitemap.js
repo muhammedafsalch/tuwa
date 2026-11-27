@@ -12,6 +12,7 @@ export default function sitemap() {
   ];
 
   const blogs = [
+    "how-to-start-a-business-in-qatar",
     "start-a-company-in-qatar",
     "business-licensing-guide",
     "importance-of-certified-translation",

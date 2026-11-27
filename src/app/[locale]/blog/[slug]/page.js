@@ -8,6 +8,8 @@ import { getDictionary } from "@/i18n/getDictionary";
 export async function generateStaticParams() {
   const slugs = [
     "start-a-company-in-qatar",
+    "how-to-start-a-business-in-qatar",
+    "how-to-start-a-business-in-qatar-company-setup-guide",
     "business-licensing-guide",
     "importance-of-certified-translation",
     "document-attestation-process",
@@ -27,20 +29,31 @@ export async function generateMetadata({ params }) {
   const blogContent = dictObj?.blog_details?.content || {};
   const post = blogContent[slug] 
     || (slug === 'moph-registration-guide' ? blogContent['moph-watheq-registration'] : null)
-    || (slug === 'moph-watheq-registration' ? blogContent['moph-registration-guide'] : null);
+    || (slug === 'moph-watheq-registration' ? blogContent['moph-registration-guide'] : null)
+    || (slug === 'how-to-start-a-business-in-qatar-company-setup-guide' ? blogContent['how-to-start-a-business-in-qatar'] : null);
 
-  const title = post?.title || slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const title = post?.metaTitle || (post?.title ? `${post.title} | Tuwa Business` : `${slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} | Tuwa Business Blog`);
+  const description = post?.metaDesc || (post?.excerpt ? post.excerpt : `Read the latest insights and expert guides on ${post?.title || title} in Qatar by Tuwa Business Solutions. Your trusted corporate partner.`);
+  const canonicalSlug = slug === 'moph-registration-guide' ? 'moph-watheq-registration' 
+    : slug === 'how-to-start-a-business-in-qatar-company-setup-guide' ? 'how-to-start-a-business-in-qatar' 
+    : slug;
+
   return {
-    title: `${title} | Tuwa Business Blog`,
-    description: `Read the latest insights and expert guides on ${title} in Qatar by Tuwa Business Solutions. Your trusted corporate partner.`,
+    title,
+    description,
     keywords: `${title}, Business Setup Qatar, PRO Services Qatar, Company Formation Qatar, Corporate Guide Doha`,
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/blog/${slug}`,
+      canonical: `https://www.tuwabusiness.com/${locale}/blog/${canonicalSlug}/`,
+      languages: {
+        'en': `https://www.tuwabusiness.com/en/blog/${canonicalSlug}/`,
+        'ar': `https://www.tuwabusiness.com/ar/blog/${canonicalSlug}/`,
+        'ml': `https://www.tuwabusiness.com/ml/blog/${canonicalSlug}/`,
+      }
     },
     openGraph: {
-      title: `${title} | Tuwa Business Blog`,
-      description: `Read the latest insights and expert guides on ${title} in Qatar.`,
-      url: `https://www.tuwabusiness.com/${locale}/blog/${slug}`,
+      title,
+      description,
+      url: `https://www.tuwabusiness.com/${locale}/blog/${canonicalSlug}/`,
     }
   };
 }
@@ -55,16 +68,18 @@ export default async function BlogPostPage({ params }) {
   const post = blogContent[slug] 
     || (slug === 'moph-registration-guide' ? blogContent['moph-watheq-registration'] : null)
     || (slug === 'moph-watheq-registration' ? blogContent['moph-registration-guide'] : null)
+    || (slug === 'how-to-start-a-business-in-qatar-company-setup-guide' ? blogContent['how-to-start-a-business-in-qatar'] : null)
     || {
     title: slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
     date: "Recent",
     author: "Tuwa Team",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop",
     content: `<p class="lead text-xl text-gray-300">Content for this article is being updated. Please check back later.</p>`
   };
 
   // Select two articles for the "You may also like" section
   const canonicalSlugs = [
+    "how-to-start-a-business-in-qatar",
     "start-a-company-in-qatar",
     "business-licensing-guide",
     "importance-of-certified-translation",
@@ -73,7 +88,7 @@ export default async function BlogPostPage({ params }) {
     "moph-registration-guide"
   ];
   const relatedSlugs = canonicalSlugs
-    .filter(s => s !== slug && !(slug === 'moph-watheq-registration' && s === 'moph-registration-guide'))
+    .filter(s => s !== slug && !(slug === 'moph-watheq-registration' && s === 'moph-registration-guide') && !(slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && s === 'how-to-start-a-business-in-qatar'))
     .sort(() => 0.5 - Math.random())
     .slice(0, 2);
 

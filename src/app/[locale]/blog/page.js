@@ -17,10 +17,18 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/blog/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/blog/',
+        'ar': 'https://www.tuwabusiness.com/ar/blog/',
+        'ml': 'https://www.tuwabusiness.com/ml/blog/',
+      }
+    },
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/blog`
+      url: `https://www.tuwabusiness.com/${locale}/blog/`
     }
   };
 }

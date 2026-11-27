@@ -1,7 +1,7 @@
 import Reveal from "@/components/animations/Reveal";
 import GlassCard from "@/components/ui/GlassCard";
 import Button from "@/components/ui/Button";
-import { MapPin, Phone, Mail, Clock, MessageSquare } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageSquare, ArrowUpRight } from "lucide-react";
 import { getDictionary } from "@/i18n/getDictionary";
 
 export async function generateMetadata({ params }) {
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
       url: `https://www.tuwabusiness.com/${locale}/contact`
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/contact`
+      canonical: `https://www.tuwabusiness.com/${locale}/contact/`
     }
   };
 }
@@ -180,13 +180,43 @@ export default async function ContactPage({ params }) {
         </div>
       </section>
       
-      {/* Google Maps Placeholder */}
+      {/* Google Maps Section */}
       <section className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10 mt-16">
         <Reveal delay={0.3}>
-          <GlassCard className="!p-2 h-[400px] flex items-center justify-center overflow-hidden">
-            <div className="w-full h-full bg-white/5 rounded-xl flex items-center justify-center flex-col gap-4">
-               <MapPin className="text-gray-500" size={48} />
-               <p className="text-gray-500 font-medium">{dict?.map || "Interactive Map Integration Placeholder"}</p>
+          <GlassCard className="!p-4 sm:!p-6 flex flex-col gap-4 overflow-hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 shrink-0">
+                  <MapPin size={22} />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-base sm:text-lg">Tuwa Translations & Business Services</h4>
+                  <p className="text-gray-400 text-xs sm:text-sm">Matar Qadeem Street, Doha, State of Qatar</p>
+                </div>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/gbSQ4TXG9TjGBkY16"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-sm font-semibold transition-all shadow-md shrink-0 w-full sm:w-auto"
+              >
+                <span>Open in Google Maps</span>
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+            
+            <div className="w-full h-[400px] sm:h-[450px] rounded-xl overflow-hidden border border-white/10 relative">
+              <iframe
+                title="Tuwa Business Services Location"
+                src="https://maps.google.com/maps?q=Tuwa+Translations+and+Business+Services,+Matar+Qadeem+Street,+Doha,+Qatar&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full filter contrast-[1.05]"
+              />
             </div>
           </GlassCard>
         </Reveal>
