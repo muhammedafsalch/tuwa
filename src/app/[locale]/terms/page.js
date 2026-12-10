@@ -14,10 +14,18 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/terms/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/terms/',
+        'ar': 'https://www.tuwabusiness.com/ar/terms/',
+        'ml': 'https://www.tuwabusiness.com/ml/terms/',
+      }
+    },
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/terms`
+      url: `https://www.tuwabusiness.com/${locale}/terms/`
     }
   };
 }

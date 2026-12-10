@@ -3,7 +3,207 @@
     {
       "source": "/",
       "destination": "/en/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/en/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/en/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/business-setup",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/business-setup/",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/pro-services",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/pro-services/",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/legal-translation",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/legal-translation/",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/debt-recovery",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/debt-recovery/",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/en/services/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/:slug/",
+      "destination": "/en/services/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/request-quote",
+      "destination": "/en/request-quote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/request-quote/",
+      "destination": "/en/request-quote/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers",
+      "destination": "/en/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers/",
+      "destination": "/en/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/en/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/en/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moph-registration-guide",
+      "destination": "/en/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moph-registration-guide/",
+      "destination": "/en/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-start-a-business-in-qatar-company-setup-guide",
+      "destination": "/en/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-start-a-business-in-qatar-company-setup-guide/",
+      "destination": "/en/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/en/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/en/blog/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-process",
+      "destination": "/en/our-process/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-process/",
+      "destination": "/en/our-process/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industries-we-serve",
+      "destination": "/en/industries-we-serve/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industries-we-serve/",
+      "destination": "/en/industries-we-serve/",
+      "statusCode": 301
+    },
+    {
+      "source": "/core-advantage",
+      "destination": "/en/core-advantage/",
+      "statusCode": 301
+    },
+    {
+      "source": "/core-advantage/",
+      "destination": "/en/core-advantage/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/en/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "/en/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/",
+      "destination": "/en/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/interior",
+      "destination": "/en/interior/",
+      "statusCode": 301
+    },
+    {
+      "source": "/interior/",
+      "destination": "/en/interior/",
+      "statusCode": 301
     }
   ]
 }

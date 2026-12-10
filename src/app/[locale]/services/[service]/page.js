@@ -66,15 +66,25 @@ export async function generateMetadata({ params }) {
       }
     };
   }
+  const locale = resolvedParams.locale || 'en';
   const title = resolvedParams.service.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  const pageUrl = `https://www.tuwabusiness.com/${locale}/services/${resolvedParams.service}/`;
   return {
     title: `${title} Services`,
     description: `Expert ${title} services in Qatar by Tuwa Business Solutions. We provide end-to-end corporate solutions, ensuring 100% compliance and accelerated delivery.`,
     keywords: `${title} Qatar, ${title} Services Doha, Best ${title} Agency Qatar, Tuwa Business Solutions, Corporate Services Qatar`,
+    alternates: {
+      canonical: pageUrl,
+      languages: {
+        'en': `https://www.tuwabusiness.com/en/services/${resolvedParams.service}/`,
+        'ar': `https://www.tuwabusiness.com/ar/services/${resolvedParams.service}/`,
+        'ml': `https://www.tuwabusiness.com/ml/services/${resolvedParams.service}/`,
+      }
+    },
     openGraph: {
       title: `${title} Services in Qatar | Tuwa Business Solutions`,
       description: `Expert ${title} services in Qatar. We provide end-to-end corporate solutions, ensuring 100% compliance.`,
-      url: `https://www.tuwabusiness.com/services/${resolvedParams.service}`,
+      url: pageUrl,
     }
   };
 }

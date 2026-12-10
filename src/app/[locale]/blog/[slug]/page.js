@@ -85,10 +85,10 @@ export default async function BlogPostPage({ params }) {
     "importance-of-certified-translation",
     "document-attestation-process",
     "debt-recovery-solutions",
-    "moph-registration-guide"
+    "moph-watheq-registration"
   ];
   const relatedSlugs = canonicalSlugs
-    .filter(s => s !== slug && !(slug === 'moph-watheq-registration' && s === 'moph-registration-guide') && !(slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && s === 'how-to-start-a-business-in-qatar'))
+    .filter(s => s !== slug && !(slug === 'moph-registration-guide' && s === 'moph-watheq-registration') && !(slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && s === 'how-to-start-a-business-in-qatar'))
     .sort(() => 0.5 - Math.random())
     .slice(0, 2);
 

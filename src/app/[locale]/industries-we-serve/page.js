@@ -16,10 +16,18 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/industries-we-serve/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/industries-we-serve/',
+        'ar': 'https://www.tuwabusiness.com/ar/industries-we-serve/',
+        'ml': 'https://www.tuwabusiness.com/ml/industries-we-serve/',
+      }
+    },
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/industries-we-serve`
+      url: `https://www.tuwabusiness.com/${locale}/industries-we-serve/`
     }
   };
 }

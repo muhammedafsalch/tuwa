@@ -16,10 +16,18 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/core-advantage/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/core-advantage/',
+        'ar': 'https://www.tuwabusiness.com/ar/core-advantage/',
+        'ml': 'https://www.tuwabusiness.com/ml/core-advantage/',
+      }
+    },
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/core-advantage`
+      url: `https://www.tuwabusiness.com/${locale}/core-advantage/`
     }
   };
 }

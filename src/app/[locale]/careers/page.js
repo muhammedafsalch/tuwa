@@ -16,10 +16,18 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.tuwabusiness.com/${locale}/careers/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/careers/',
+        'ar': 'https://www.tuwabusiness.com/ar/careers/',
+        'ml': 'https://www.tuwabusiness.com/ml/careers/',
+      }
+    },
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/careers`
+      url: `https://www.tuwabusiness.com/${locale}/careers/`
     }
   };
 }
