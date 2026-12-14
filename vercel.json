@@ -6,6 +6,16 @@
       "statusCode": 301
     },
     {
+      "source": "/about",
+      "destination": "/en/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/en/about-us/",
+      "statusCode": 301
+    },
+    {
       "source": "/about-us",
       "destination": "/en/about-us/",
       "statusCode": 301
@@ -66,6 +76,186 @@
       "statusCode": 301
     },
     {
+      "source": "/services/business-setup-agency-in-qatar",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/business-setup-agency-in-qatar/",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/pro-services-company-in-qatar",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/pro-services-company-in-qatar/",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/legal-translation-services-in-qatar",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/legal-translation-services-in-qatar/",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/debt-recovery-agency-in-qatar",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/debt-recovery-agency-in-qatar/",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/document-attestation",
+      "destination": "/en/services/document-attestation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/document-attestation/",
+      "destination": "/en/services/document-attestation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/immigration-services",
+      "destination": "/en/services/immigration-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/immigration-services/",
+      "destination": "/en/services/immigration-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/business-setup",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/business-setup/",
+      "destination": "/en/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/pro-services",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/pro-services/",
+      "destination": "/en/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/legal-translation",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/legal-translation/",
+      "destination": "/en/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/debt-recovery",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/debt-recovery/",
+      "destination": "/en/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/business-setup",
+      "destination": "/ar/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/business-setup/",
+      "destination": "/ar/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/pro-services",
+      "destination": "/ar/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/pro-services/",
+      "destination": "/ar/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/legal-translation",
+      "destination": "/ar/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/legal-translation/",
+      "destination": "/ar/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/debt-recovery",
+      "destination": "/ar/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/services/debt-recovery/",
+      "destination": "/ar/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/business-setup",
+      "destination": "/ml/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/business-setup/",
+      "destination": "/ml/services/business-setup-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/pro-services",
+      "destination": "/ml/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/pro-services/",
+      "destination": "/ml/services/pro-services-company-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/legal-translation",
+      "destination": "/ml/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/legal-translation/",
+      "destination": "/ml/services/legal-translation-services-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/debt-recovery",
+      "destination": "/ml/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/services/debt-recovery/",
+      "destination": "/ml/services/debt-recovery-agency-in-qatar/",
+      "statusCode": 301
+    },
+    {
       "source": "/services/:slug",
       "destination": "/en/services/:slug/",
       "statusCode": 301
@@ -123,6 +313,36 @@
     {
       "source": "/blog/moph-registration-guide/",
       "destination": "/en/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/moph-registration-guide",
+      "destination": "/en/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/moph-registration-guide/",
+      "destination": "/en/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/moph-registration-guide",
+      "destination": "/ar/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/moph-registration-guide/",
+      "destination": "/ar/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/blog/moph-registration-guide",
+      "destination": "/ml/blog/moph-watheq-registration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/blog/moph-registration-guide/",
+      "destination": "/ml/blog/moph-watheq-registration/",
       "statusCode": 301
     },
     {

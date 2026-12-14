@@ -1,0 +1,45 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Redirect root / to /en/
+  RewriteRule ^$ /en/ [R=301,L]
+
+  # 2. Redirect short service slugs (without locale) to canonical /en/services/.../
+  RewriteRule ^services/business-setup/?$ /en/services/business-setup-agency-in-qatar/ [R=301,L]
+  RewriteRule ^services/pro-services/?$ /en/services/pro-services-company-in-qatar/ [R=301,L]
+  RewriteRule ^services/legal-translation/?$ /en/services/legal-translation-services-in-qatar/ [R=301,L]
+  RewriteRule ^services/debt-recovery/?$ /en/services/debt-recovery-agency-in-qatar/ [R=301,L]
+
+  # 3. Redirect short service slugs (with locale) to canonical /{locale}/services/.../
+  RewriteRule ^(en|ar|ml)/services/business-setup/?$ /$1/services/business-setup-agency-in-qatar/ [R=301,L]
+  RewriteRule ^(en|ar|ml)/services/pro-services/?$ /$1/services/pro-services-company-in-qatar/ [R=301,L]
+  RewriteRule ^(en|ar|ml)/services/legal-translation/?$ /$1/services/legal-translation-services-in-qatar/ [R=301,L]
+  RewriteRule ^(en|ar|ml)/services/debt-recovery/?$ /$1/services/debt-recovery-agency-in-qatar/ [R=301,L]
+
+  # 4. Redirect blog alias slugs (with and without locale) to canonical slugs
+  RewriteRule ^blog/moph-registration-guide/?$ /en/blog/moph-watheq-registration/ [R=301,L]
+  RewriteRule ^(en|ar|ml)/blog/moph-registration-guide/?$ /$1/blog/moph-watheq-registration/ [R=301,L]
+  RewriteRule ^blog/how-to-start-a-business-in-qatar-company-setup-guide/?$ /en/blog/how-to-start-a-business-in-qatar/ [R=301,L]
+  RewriteRule ^(en|ar|ml)/blog/how-to-start-a-business-in-qatar-company-setup-guide/?$ /$1/blog/how-to-start-a-business-in-qatar/ [R=301,L]
+
+  # 5. Redirect all non-locale /services and /services/* to /en/services/.../
+  RewriteRule ^services/?$ /en/services/ [R=301,L]
+  RewriteRule ^services/(.+?)/?$ /en/services/$1/ [R=301,L]
+
+  # 6. Redirect all non-locale /blog and /blog/* to /en/blog/.../
+  RewriteRule ^blog/?$ /en/blog/ [R=301,L]
+  RewriteRule ^blog/(.+?)/?$ /en/blog/$1/ [R=301,L]
+
+  # 7. Redirect /about to /en/about-us/ and other standard pages without /en/
+  RewriteRule ^about/?$ /en/about-us/ [R=301,L]
+  RewriteRule ^(about-us|contact|request-quote|careers|our-process|industries-we-serve|core-advantage|privacy|terms|interior)/?$ /en/$1/ [R=301,L]
+
+  # 8. Catch-all for any other non-locale path (excluding existing files, _next, images, posters)
+  RewriteCond %{REQUEST_URI} !^/(en|ar|ml)(/|$)
+  RewriteCond %{REQUEST_URI} !^/_next(/|$)
+  RewriteCond %{REQUEST_URI} !^/(images|posters)(/|$)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+?)/?$ /en/$1/ [R=301,L]
+</IfModule>
