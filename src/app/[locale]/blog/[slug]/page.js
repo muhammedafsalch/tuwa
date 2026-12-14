@@ -133,6 +133,13 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <div className="flex flex-col pb-24 pt-32">
+      {slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.location.replace('/${locale}/blog/how-to-start-a-business-in-qatar/');`
+          }}
+        />
+      )}
       <section className="container mx-auto px-6 relative z-10 max-w-4xl">
         <Link href={`/${locale}/blog`} className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
            <ArrowLeft size={16} /> {dict?.back || "Back to Blog"}

@@ -136,6 +136,36 @@
       "statusCode": 301
     },
     {
+      "source": "/en/blog/how-to-start-a-business-in-qatar-company-setup-guide",
+      "destination": "/en/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/how-to-start-a-business-in-qatar-company-setup-guide/",
+      "destination": "/en/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/how-to-start-a-business-in-qatar-company-setup-guide",
+      "destination": "/ar/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/how-to-start-a-business-in-qatar-company-setup-guide/",
+      "destination": "/ar/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/blog/how-to-start-a-business-in-qatar-company-setup-guide",
+      "destination": "/ml/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ml/blog/how-to-start-a-business-in-qatar-company-setup-guide/",
+      "destination": "/ml/blog/how-to-start-a-business-in-qatar/",
+      "statusCode": 301
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/en/blog/:slug/",
       "statusCode": 301
