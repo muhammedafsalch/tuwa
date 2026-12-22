@@ -20,10 +20,16 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/services`
+      url: `https://www.tuwabusiness.com/${locale}/services/`
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/services/`
+      canonical: `https://www.tuwabusiness.com/${locale}/services/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/services/',
+        'ar': 'https://www.tuwabusiness.com/ar/services/',
+        'ml': 'https://www.tuwabusiness.com/ml/services/',
+        'x-default': 'https://www.tuwabusiness.com/en/services/',
+      }
     }
   };
 }
@@ -80,7 +86,7 @@ export default async function ServicesListingPage({ params }) {
               : service.slug;
             return (
               <Reveal key={service.slug} delay={i * 0.1}>
-                <Link href={`/${locale}/services/${targetSlug}`} className="block h-full group">
+                <Link href={`/${locale}/services/${targetSlug}/`} prefetch={false} className="block h-full group">
                   <GlassCard className="h-full flex flex-col p-8 cursor-pointer hover:border-primary-500/30 hover:bg-white/[0.03] transition-all">
                     <div className="w-14 h-14 rounded-2xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6 group-hover:bg-gradient-premium group-hover:text-white transition-all duration-300">
                       <Icon size={28} />

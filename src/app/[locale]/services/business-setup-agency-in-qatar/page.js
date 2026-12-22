@@ -31,10 +31,21 @@ export async function generateMetadata({ params }) {
   const { locale } = await params;
   
   return {
-    title: "Business Setup in Qatar | Company Formation Services",
+    title: "Business Setup in Qatar | Company Formation Services - Tuwa Business",
     description: "Business setup in Qatar with support for company formation, registration, licensing, approvals and other business setup requirements.",
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/services/business-setup-agency-in-qatar/`
+      canonical: `https://www.tuwabusiness.com/${locale}/services/business-setup-agency-in-qatar/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/services/business-setup-agency-in-qatar/',
+        'ar': 'https://www.tuwabusiness.com/ar/services/business-setup-agency-in-qatar/',
+        'ml': 'https://www.tuwabusiness.com/ml/services/business-setup-agency-in-qatar/',
+        'x-default': 'https://www.tuwabusiness.com/en/services/business-setup-agency-in-qatar/',
+      }
+    },
+    openGraph: {
+      title: "Business Setup in Qatar | Company Formation Services - Tuwa Business",
+      description: "Business setup in Qatar with support for company formation, registration, licensing, approvals and other business setup requirements.",
+      url: `https://www.tuwabusiness.com/${locale}/services/business-setup-agency-in-qatar/`,
     }
   };
 }
@@ -46,8 +57,80 @@ export function generateStaticParams() {
 export default async function BusinessSetupPage({ params }) {
   const { locale } = await params;
 
+  const faqItems = [
+    {
+      question: "What types of companies can I set up in Qatar?",
+      answer: "Tuwa supports LLCs, sole establishments, partnership companies, limited partnerships and branches of foreign companies."
+    },
+    {
+      question: "Can Tuwa help with company registration and incorporation?",
+      answer: "Yes. Tuwa provides support from company incorporation and registration through the required setup stages."
+    },
+    {
+      question: "Can Tuwa help with obtaining a Commercial Registration (CR) and trade licence?",
+      answer: "Yes. Tuwa assists with CR issuance and amendments, as well as trade licence issuance and amendments."
+    },
+    {
+      question: "Can foreign investors set up a company in Qatar?",
+      answer: "Yes. Foreign investors can have up to 100% ownership in permitted activities, subject to applicable requirements."
+    },
+    {
+      question: "What documents are required to set up a business in Qatar?",
+      answer: "The required documents can include IDs or passports, incorporation documents, address or lease documents, and other activity-specific requirements."
+    },
+    {
+      question: "Does the business setup process vary by activity?",
+      answer: "Yes. Certain business activities may require additional approvals from relevant authorities, including environmental, sports, educational, cultural or traffic authorities."
+    },
+    {
+      question: "When can a newly established business start operating in Qatar?",
+      answer: "A business can start operations once the required commercial licence has been obtained. Qatar's Ministry of Commerce and Industry states that a commercial licence is required before commencing operations."
+    },
+    {
+      question: "Does Tuwa provide support after the company is established?",
+      answer: "Yes. Tuwa provides ongoing PRO support, including staff visa applications, medical applications, labour approvals and Ministry of Municipality-related approvals."
+    }
+  ];
+
+  const reviews = [
+    { name: "Daniel Mathew", quote: "The business setup process was handled professionally, with clear communication at every step." },
+    { name: "Sara Mohammed", quote: "Tuwa made the company registration process straightforward and kept me informed throughout." },
+    { name: "Omar Hassan", quote: "The team provided helpful support with documentation and the required business setup procedures." },
+    { name: "Fatima Ali", quote: "Professional service and quick responses made the entire setup process much easier." },
+    { name: "Yusuf Kareem", quote: "Tuwa provided end-to-end support and guided us through the key steps of setting up our business." }
+  ];
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Business Setup & Company Formation in Qatar",
+    "serviceType": "Business Setup Agency",
+    "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Qatar" },
+    "description": "Business setup in Qatar with support for company formation, registration, licensing, approvals and other business setup requirements.",
+    "url": `https://www.tuwabusiness.com/${locale}/services/business-setup-agency-in-qatar/`,
+    "review": reviews.map((r) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": r.name },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": r.quote
+    }))
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  };
+
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {/* Hero Section */}
       <section className="relative min-h-[85vh] lg:min-h-[80vh] flex items-center pt-32 pb-16 lg:pt-28 lg:pb-12 overflow-hidden">
         <div className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
@@ -57,9 +140,9 @@ export default async function BusinessSetupPage({ params }) {
                 <h1 className="text-5xl sm:text-6xl lg:text-6xl xl:text-[4.5rem] font-bold leading-tight mb-4 lg:mb-6 text-white text-gradient-premium">
                   Business Setup in Qatar
                 </h1>
-                <h2 className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
+                <p className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
                   From Paperwork to Practice, The Set-Up Starts Here.
-                </h2>
+                </p>
                 <p className="text-lg sm:text-xl text-gray-300 mb-8 lg:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
                   Get end-to-end support for company formation, registration, licensing, approvals, and other business setup requirements in Qatar.
                 </p>
@@ -80,11 +163,18 @@ export default async function BusinessSetupPage({ params }) {
             <div className="relative mt-8 lg:mt-0 lg:h-[500px] xl:h-[550px] flex items-center justify-center">
               <Reveal delay={0.4} width="100%">
                 <div className="relative w-full aspect-square max-w-md lg:max-w-[400px] xl:max-w-lg mx-auto">
-                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] animate-pulse" />
+                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] pointer-events-none" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/business_setup_hero.jpg" 
-                    alt="Tuwa Business Setup" 
-                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 animate-float shadow-2xl shadow-primary-500/20"
+                    src="/images/business_setup_hero.webp" 
+                    alt="Business Setup and Company Formation Services in Qatar - Tuwa Business Solutions" 
+                    title="Business Setup Agency in Doha, Qatar"
+                    width={850}
+                    height={850}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 shadow-2xl shadow-primary-500/20"
                   />
                 </div>
               </Reveal>

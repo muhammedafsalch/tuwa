@@ -1,6 +1,6 @@
 import Reveal from "@/components/animations/Reveal";
 import GlassCard from "@/components/ui/GlassCard";
-import Button from "@/components/ui/Button";
+import ContactForm from "@/components/forms/ContactForm";
 import { MapPin, Phone, Mail, Clock, MessageSquare, ArrowUpRight } from "lucide-react";
 import { getDictionary } from "@/i18n/getDictionary";
 
@@ -9,20 +9,26 @@ export async function generateMetadata({ params }) {
   const { locale } = resolvedParams;
   const dictObj = await getDictionary(locale);
   const dict = dictObj['contact']?.metadata;
-  
-  const title = dict?.title || "Contact Us | Tuwa Business Solutions Qatar";
+
+  const title = dict?.title || "Contact Us | Tuwa Business Solutions";
   const description = dict?.description || "Contact Tuwa Business Solutions for business setup, PRO services, legal translation and corporate support in Qatar. Get in touch with our team today.";
-  
+
   return {
     title,
     description,
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/contact`
+      url: `https://www.tuwabusiness.com/${locale}/contact/`
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/contact/`
+      canonical: `https://www.tuwabusiness.com/${locale}/contact/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/contact/',
+        'ar': 'https://www.tuwabusiness.com/ar/contact/',
+        'ml': 'https://www.tuwabusiness.com/ml/contact/',
+        'x-default': 'https://www.tuwabusiness.com/en/contact/',
+      }
     }
   };
 }
@@ -57,7 +63,7 @@ export default async function ContactPage({ params }) {
           <div className="lg:col-span-2 flex flex-col gap-6">
             <Reveal delay={0.1}>
               <GlassCard className="p-8 h-full">
-                <h3 className="text-xl font-bold text-white mb-8">{dict?.info?.title || "Contact Information"}</h3>
+                <h2 className="text-xl font-bold text-white mb-8">{dict?.info?.title || "Contact Information"}</h2>
                 
                 <div className="flex flex-col gap-8">
                   <div className="flex gap-4 items-start">
@@ -65,8 +71,10 @@ export default async function ContactPage({ params }) {
                       <MapPin size={24} />
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">{dict?.info?.office || "Our Office"}</h4>
-                      <p className="text-gray-400 text-sm">{dict?.info?.office_val || "Matar Qadeem Street, Doha, State of Qatar"}</p>
+                      <h3 className="text-white font-semibold mb-1">{dict?.info?.office || "Our Office"}</h3>
+                      <p className="text-gray-400 text-sm">
+                        {dict?.info?.office_val || "7H23+73C, Al Matar Al Qadeem Street, Doha, State of Qatar"}
+                      </p>
                     </div>
                   </div>
 
@@ -75,8 +83,8 @@ export default async function ContactPage({ params }) {
                       <Phone size={24} />
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">{dict?.info?.phone || "Phone & WhatsApp"}</h4>
-                      <p className="text-gray-400 text-sm">+974 7732 3214</p>
+                      <h3 className="text-white font-semibold mb-1">{dict?.info?.phone || "Phone & WhatsApp"}</h3>
+                      <a href="tel:+97477323214" className="text-gray-400 hover:text-primary-400 text-sm transition-colors">+974 7732 3214</a>
                     </div>
                   </div>
 
@@ -85,8 +93,8 @@ export default async function ContactPage({ params }) {
                       <Mail size={24} />
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">{dict?.info?.email || "Email Us"}</h4>
-                      <p className="text-gray-400 text-sm">info@tuwabusiness.com</p>
+                      <h3 className="text-white font-semibold mb-1">{dict?.info?.email || "Email Us"}</h3>
+                      <a href="mailto:info@tuwabusiness.com" className="text-gray-400 hover:text-primary-400 text-sm transition-colors">info@tuwabusiness.com</a>
                     </div>
                   </div>
 
@@ -95,8 +103,8 @@ export default async function ContactPage({ params }) {
                       <Clock size={24} />
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">{dict?.info?.hours || "Working Hours"}</h4>
-                      <p className="text-gray-400 text-sm">{dict?.info?.hours_val_1 || "Sat - Thu: 8:00 AM - 6:00 PM"}<br/>{dict?.info?.hours_val_2 || "Friday: Closed"}</p>
+                      <h3 className="text-white font-semibold mb-1">{dict?.info?.hours || "Working Hours"}</h3>
+                      <p className="text-gray-400 text-sm">{dict?.info?.hours_val_1 || "Sat - Thu: 8:30 AM - 11:00 PM"}<br/>{dict?.info?.hours_val_2 || "Friday: 4:30 PM - 10:00 PM"}</p>
                     </div>
                   </div>
                 </div>
@@ -110,69 +118,9 @@ export default async function ContactPage({ params }) {
               <GlassCard className="p-8 lg:p-12">
                 <div className="flex items-center gap-3 mb-8">
                   <MessageSquare className="text-primary-400" size={24} />
-                  <h3 className="text-2xl font-bold text-white">{dict?.form?.title || "Send us a Message"}</h3>
+                  <h2 className="text-2xl font-bold text-white">{dict?.form?.title || "Send us a Message"}</h2>
                 </div>
-                
-                <form className="flex flex-col gap-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="name" className="text-sm font-medium text-gray-300">{dict?.form?.name || "Full Name"}</label>
-                      <input 
-                        type="text" 
-                        id="name" 
-                        className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:bg-white/10 transition-colors"
-                        placeholder={dict?.form?.name_ph || "John Doe"}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="phone" className="text-sm font-medium text-gray-300">{dict?.form?.phone || "Phone Number"}</label>
-                      <input 
-                        type="tel" 
-                        id="phone" 
-                        className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:bg-white/10 transition-colors"
-                        placeholder="+974 XXXX XXXX"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="text-sm font-medium text-gray-300">{dict?.form?.email || "Email Address"}</label>
-                    <input 
-                      type="email" 
-                      id="email" 
-                      className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:bg-white/10 transition-colors"
-                      placeholder="john@company.com"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="service" className="text-sm font-medium text-gray-300">{dict?.form?.service || "Interested Service"}</label>
-                    <select 
-                      id="service" 
-                      className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:bg-white/10 transition-colors appearance-none"
-                    >
-                      <option className="bg-[#070B17]">{dict?.form?.s1 || "Business Setup"}</option>
-                      <option className="bg-[#070B17]">{dict?.form?.s2 || "PRO Services"}</option>
-                      <option className="bg-[#070B17]">{dict?.form?.s3 || "Legal Translation"}</option>
-                      <option className="bg-[#070B17]">{dict?.form?.s4 || "Document Attestation"}</option>
-                      <option className="bg-[#070B17]">{dict?.form?.s5 || "Other Services"}</option>
-                    </select>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="message" className="text-sm font-medium text-gray-300">{dict?.form?.message || "Your Message"}</label>
-                    <textarea 
-                      id="message" 
-                      rows="5"
-                      className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary-500 focus:bg-white/10 transition-colors resize-none"
-                      placeholder={dict?.form?.message_ph || "How can we help you?"}
-                    ></textarea>
-                  </div>
-
-                  <Button variant="primary" type="button" className="mt-2">
-                    {dict?.form?.btn || "Send Message"}
-                  </Button>
-                </form>
+                <ContactForm dict={dict?.form} />
               </GlassCard>
             </Reveal>
           </div>
@@ -190,8 +138,8 @@ export default async function ContactPage({ params }) {
                   <MapPin size={22} />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-base sm:text-lg">Tuwa Translations & Business Services</h4>
-                  <p className="text-gray-400 text-xs sm:text-sm">Matar Qadeem Street, Doha, State of Qatar</p>
+                  <h2 className="text-white font-bold text-base sm:text-lg">Tuwa Translations & Business Services</h2>
+                  <p className="text-gray-400 text-xs sm:text-sm">7H23+73C, Al Matar Al Qadeem Street, Doha, State of Qatar</p>
                 </div>
               </div>
               <a
@@ -207,8 +155,8 @@ export default async function ContactPage({ params }) {
             
             <div className="w-full h-[400px] sm:h-[450px] rounded-xl overflow-hidden border border-white/10 relative">
               <iframe
-                title="Tuwa Business Services Location"
-                src="https://maps.google.com/maps?q=Tuwa+Translations+and+Business+Services,+Matar+Qadeem+Street,+Doha,+Qatar&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                title="Tuwa Translations and Business Services Location Map in Doha Qatar"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.5!2d51.5500006!3d25.2506139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45cf3408c1f477%3A0xb0cebe2c7d5df134!2sTuwa%20Translations%20and%20Business%20Services!5e0!3m2!1sen!2sqa!4v1700000000000!5m2!1sen!2sqa"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

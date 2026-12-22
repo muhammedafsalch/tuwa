@@ -23,6 +23,7 @@ export async function generateMetadata({ params }) {
         'en': 'https://www.tuwabusiness.com/en/blog/',
         'ar': 'https://www.tuwabusiness.com/ar/blog/',
         'ml': 'https://www.tuwabusiness.com/ml/blog/',
+        'x-default': 'https://www.tuwabusiness.com/en/blog/',
       }
     },
     openGraph: {
@@ -61,7 +62,7 @@ export default async function BlogListingPage({ params }) {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {(dict?.posts || []).map((post, i) => (
             <Reveal key={post.slug} delay={i * 0.1}>
-              <Link href={`/${locale}/blog/${post.slug}`} className="block h-full">
+              <Link href={`/${locale}/blog/${post.slug}/`} prefetch={false} className="block h-full">
                 <GlassCard className="h-full flex flex-col group p-6 cursor-pointer hover:border-primary-500/30 transition-colors">
                   <div className="mb-6 flex justify-between items-center">
                      <span className="bg-primary-500/20 text-primary-400 text-xs px-3 py-1 rounded-full font-medium">

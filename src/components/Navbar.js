@@ -125,12 +125,15 @@ export default function Navbar({ dict, servicesDict, locale }) {
         }`}
       >
         <div className="container mx-auto px-6 flex justify-between items-center">
-          <Link href={`/${locale}`} className="relative z-50 flex items-center gap-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+          <Link href={`/${locale}/`} prefetch={false} className="relative z-50 flex items-center gap-2">
             <div className="px-3 py-1 rounded-xl flex items-center justify-center h-14 sm:h-16 w-[150px] sm:w-[180px] overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
-                src="/new%20tuwa%20logo.png" 
-                alt="Tuwa Business Solutions" 
+                src="/new-tuwa-logo.webp" 
+                alt="Tuwa Business Solutions - Business Setup and PRO Services in Qatar" 
+                title="Tuwa Business Solutions Qatar"
+                width={180}
+                height={64}
                 className={`w-full h-full object-contain scale-[1.35] transition-all duration-300 ${!scrolled ? "brightness-0 invert" : ""}`}
               />
             </div>
@@ -179,7 +182,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
                         {servicesList.map((service) => (
                           <Link
                             key={service.slug}
-                            href={`/${locale}/services/${service.slug}`}
+                            href={`/${locale}/services/${service.slug}/`}
+                            prefetch={false}
                             onClick={handleServiceClick}
                             className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-slate-50 transition-colors group"
                           >
@@ -193,7 +197,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
 
                         <div className="pt-2 mt-1.5 border-t border-gray-100">
                           <Link
-                            href={`/${locale}/services`}
+                            href={`/${locale}/services/`}
+                            prefetch={false}
                             onClick={handleAllServicesClick}
                             className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-primary-600 hover:bg-primary-50 transition-colors group"
                           >
@@ -215,7 +220,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
             {otherNavLinks.map((link) => (
               <Link
                 key={link.name}
-                href={link.href}
+                href={`${link.href}/`}
+                prefetch={false}
                 className={`transition-colors text-sm font-bold tracking-wide ${
                   scrolled ? "text-gray-800 hover:text-primary-600" : "text-gray-200 hover:text-white"
                 }`}
@@ -224,13 +230,15 @@ export default function Navbar({ dict, servicesDict, locale }) {
               </Link>
             ))}
 
-            <Button href={`/${locale}/request-quote`} variant="primary" className="py-2.5 px-6 text-sm">
+            <Button href={`/${locale}/request-quote/`} variant="primary" className="py-2.5 px-6 text-sm">
               {dict?.request_quote || "Request Quote"}
             </Button>
 
             {/* Language Switcher */}
             <div className="relative z-50 ml-4 rtl:ml-0 rtl:mr-4">
               <button 
+                type="button"
+                aria-label="Select website language"
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
                 className={`flex items-center gap-2 transition-colors ${
                   scrolled ? "text-gray-800 hover:text-primary-600" : "text-gray-300 hover:text-white"
@@ -256,6 +264,7 @@ export default function Navbar({ dict, servicesDict, locale }) {
                       <Link 
                         key={lang.code}
                         href={getLocalizedPath(lang.code)}
+                        prefetch={false}
                         onClick={() => setLangDropdownOpen(false)}
                         className={`block px-4 py-2 text-sm transition-colors ${locale === lang.code ? 'text-primary-400 font-bold bg-white/5' : 'text-gray-300 hover:text-white hover:bg-white/5'}`}
                       >
@@ -329,7 +338,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
                       {servicesList.map((service) => (
                         <Link
                           key={service.slug}
-                          href={`/${locale}/services/${service.slug}`}
+                          href={`/${locale}/services/${service.slug}/`}
+                          prefetch={false}
                           onClick={handleServiceClick}
                           className="text-base sm:text-lg font-medium text-gray-300 hover:text-white py-2 flex items-center justify-between transition-colors"
                         >
@@ -338,7 +348,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
                         </Link>
                       ))}
                       <Link
-                        href={`/${locale}/services`}
+                        href={`/${locale}/services/`}
+                        prefetch={false}
                         onClick={handleAllServicesClick}
                         className="text-base sm:text-lg font-semibold text-primary-400 hover:text-white transition-colors py-2.5 pt-3 border-t border-white/10 flex items-center gap-2"
                       >
@@ -361,7 +372,8 @@ export default function Navbar({ dict, servicesDict, locale }) {
                   className="border-b border-white/10 pb-4"
                 >
                   <Link
-                    href={link.href}
+                    href={`${link.href}/`}
+                    prefetch={false}
                     onClick={() => setMobileMenuOpen(false)}
                     className="text-3xl sm:text-4xl font-bold text-white block hover:text-primary-400 transition-colors"
                   >

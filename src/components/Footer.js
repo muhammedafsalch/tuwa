@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer({ dict, locale }) {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="relative bg-background-light pt-20 pb-10 border-t border-white/5 overflow-hidden">
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="gradient-blob bg-primary-700/10 w-[500px] h-[500px] bottom-0 left-[20%]" />
       </div>
 
@@ -15,12 +15,17 @@ export default function Footer({ dict, locale }) {
           
           {/* Company Info */}
           <div className="flex flex-col gap-6">
-            <Link href={`/${locale}`} className="flex items-center gap-2 mb-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <Link href={`/${locale}/`} prefetch={false} className="flex items-center gap-2 mb-2">
               <div className="bg-white px-3 py-1 rounded-xl flex items-center justify-center h-14 sm:h-16 w-[150px] sm:w-[180px] overflow-hidden">
-                <img 
-                  src="/new%20tuwa%20logo.png" 
-                  alt="Tuwa Business Solutions" 
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/new-tuwa-logo.webp"
+                  alt="Tuwa Business Solutions Logo - Business Setup & PRO Services Qatar"
+                  title="Tuwa Business Solutions Qatar"
+                  width={180}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain scale-[1.35]"
                 />
               </div>
@@ -29,53 +34,56 @@ export default function Footer({ dict, locale }) {
               {dict?.description || "Trusted. Professional. Reliable. Empowering entrepreneurs, startups, and enterprises to establish and grow in Qatar with expert corporate solutions."}
             </p>
             <div className="flex gap-4">
-              <a 
-                href="https://www.facebook.com/tuwatranslations/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="Facebook"
+              <a
+                href="https://www.facebook.com/tuwatranslations/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Tuwa Business Solutions on Facebook"
                 className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#1877F2] transition-all"
               >
-                <Facebook size={18} />
+                <Facebook size={18} aria-hidden="true" />
+                <span className="sr-only">Facebook</span>
               </a>
-              <a 
-                href="https://www.instagram.com/tuwa.business_services/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="Instagram"
+              <a
+                href="https://www.instagram.com/tuwa.business_services/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Tuwa Business Solutions on Instagram"
                 className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#E4405F] transition-all"
               >
-                <Instagram size={18} />
+                <Instagram size={18} aria-hidden="true" />
+                <span className="sr-only">Instagram</span>
               </a>
-              <a 
-                href="https://www.youtube.com/@TUWATRANSLATIONS" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="YouTube"
+              <a
+                href="https://www.youtube.com/@TUWATRANSLATIONS"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subscribe to Tuwa Business Solutions on YouTube"
                 className="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#FF0000] transition-all"
               >
-                <Youtube size={18} />
+                <Youtube size={18} aria-hidden="true" />
+                <span className="sr-only">YouTube</span>
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold mb-8 text-lg relative inline-block">
+            <h2 className="text-white font-semibold mb-8 text-lg relative inline-block">
               {dict?.quick_links || "Quick Links"}
               <span className="absolute -bottom-2 left-0 w-8 h-1 bg-primary-500 rounded-full"></span>
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-4">
               {[
-                { name: dict?.quick_links_about || "About Us", href: `/${locale}/about-us` },
-                { name: dict?.quick_links_process || "Our Process", href: `/${locale}/our-process` },
-                { name: dict?.quick_links_industries || "Industries We Serve", href: `/${locale}/industries-we-serve` },
-                { name: dict?.quick_links_careers || "Careers", href: `/${locale}/careers` },
-                { name: dict?.quick_links_blog || "Blog", href: `/${locale}/blog` }
+                { name: dict?.quick_links_about || "About Us", href: `/${locale}/about-us/` },
+                { name: dict?.quick_links_process || "Our Process", href: `/${locale}/our-process/` },
+                { name: dict?.quick_links_industries || "Industries We Serve", href: `/${locale}/industries-we-serve/` },
+                { name: dict?.quick_links_careers || "Careers", href: `/${locale}/careers/` },
+                { name: dict?.quick_links_blog || "Blog", href: `/${locale}/blog/` }
               ].map((item) => (
                 <li key={item.name} className="flex items-center gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-gray-600 shrink-0"></div>
-                  <Link href={item.href} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
+                  <Link href={item.href} prefetch={false} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -85,21 +93,21 @@ export default function Footer({ dict, locale }) {
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-semibold mb-8 text-lg relative inline-block">
+            <h2 className="text-white font-semibold mb-8 text-lg relative inline-block">
               {dict?.services_title || "Our Services"}
               <span className="absolute -bottom-2 left-0 w-8 h-1 bg-primary-500 rounded-full"></span>
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-4">
               {[
-                { name: dict?.services_list_1 || 'Business Setup Qatar', href: `/${locale}/services/business-setup-agency-in-qatar` },
-                { name: dict?.services_list_2 || 'PRO Services', href: `/${locale}/services/pro-services-company-in-qatar` },
-                { name: dict?.services_list_3 || 'Certified Legal Translation', href: `/${locale}/services/legal-translation-services-in-qatar` },
-                { name: dict?.services_list_4 || 'Document Attestation', href: `/${locale}/services/document-attestation` },
-                { name: dict?.services_list_5 || 'Debt Recovery', href: `/${locale}/services/debt-recovery-agency-in-qatar` }
+                { name: dict?.services_list_1 || 'Business Setup Qatar', href: `/${locale}/services/business-setup-agency-in-qatar/` },
+                { name: dict?.services_list_2 || 'PRO Services', href: `/${locale}/services/pro-services-company-in-qatar/` },
+                { name: dict?.services_list_3 || 'Certified Legal Translation', href: `/${locale}/services/legal-translation-services-in-qatar/` },
+                { name: dict?.services_list_4 || 'Document Attestation', href: `/${locale}/services/document-attestation/` },
+                { name: dict?.services_list_5 || 'Debt Recovery', href: `/${locale}/services/debt-recovery-agency-in-qatar/` }
               ].map((item) => (
                 <li key={item.name} className="flex items-center gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-gray-600 shrink-0"></div>
-                  <Link href={item.href} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
+                  <Link href={item.href} prefetch={false} className="text-gray-400 hover:text-primary-400 text-sm transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -109,15 +117,15 @@ export default function Footer({ dict, locale }) {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-semibold mb-8 text-lg relative inline-block">
+            <h2 className="text-white font-semibold mb-8 text-lg relative inline-block">
               {dict?.contact_title || "Contact Us"}
               <span className="absolute -bottom-2 left-0 w-8 h-1 bg-primary-500 rounded-full"></span>
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-5">
               <li className="flex items-start gap-3">
                 <MapPin className="text-primary-500 shrink-0 mt-0.5" size={18} />
-                <a href="https://maps.google.com/?q=Matar+Qadeem+Street,+Doha,+Qatar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-400 text-sm leading-relaxed transition-colors">
-                  {dict?.address || "Matar Qadeem Street, Doha, Qatar"}
+                <a href="https://maps.app.goo.gl/gbSQ4TXG9TjGBkY16" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-400 text-sm leading-relaxed transition-colors">
+                  {dict?.address || "7H23+73C, Al Matar Al Qadeem Street, Doha, Qatar"}
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -141,8 +149,8 @@ export default function Footer({ dict, locale }) {
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
           <p>© {currentYear} {dict?.rights || "Tuwa Business Solutions. All rights reserved."}</p>
           <div className="flex gap-6">
-            <Link href={`/${locale}/privacy`} className="hover:text-white transition-colors">{dict?.privacy || "Privacy Policy"}</Link>
-            <Link href={`/${locale}/terms`} className="hover:text-white transition-colors">{dict?.terms || "Terms of Service"}</Link>
+            <Link href={`/${locale}/privacy/`} prefetch={false} className="hover:text-white transition-colors">{dict?.privacy || "Privacy Policy"}</Link>
+            <Link href={`/${locale}/terms/`} prefetch={false} className="hover:text-white transition-colors">{dict?.terms || "Terms of Service"}</Link>
           </div>
         </div>
       </div>

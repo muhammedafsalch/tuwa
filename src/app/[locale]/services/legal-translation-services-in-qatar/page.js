@@ -17,7 +17,18 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/services/legal-translation-services-in-qatar/`
+      canonical: `https://www.tuwabusiness.com/${locale}/services/legal-translation-services-in-qatar/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/services/legal-translation-services-in-qatar/',
+        'ar': 'https://www.tuwabusiness.com/ar/services/legal-translation-services-in-qatar/',
+        'ml': 'https://www.tuwabusiness.com/ml/services/legal-translation-services-in-qatar/',
+        'x-default': 'https://www.tuwabusiness.com/en/services/legal-translation-services-in-qatar/',
+      }
+    },
+    openGraph: {
+      title,
+      description,
+      url: `https://www.tuwabusiness.com/${locale}/services/legal-translation-services-in-qatar/`,
     }
   };
 }
@@ -31,8 +42,39 @@ export default async function LegalTranslationPage({ params }) {
   const dictObj = await getDictionary(locale);
   const dict = dictObj.legal_translation_page || dictObj.home;
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Certified Legal Translation Services in Qatar",
+    "serviceType": "Legal Translation",
+    "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Qatar" },
+    "description": "Need legal translation services in Qatar? Get accurate translations for legal, personal, business, and official documents, tailored to your requirements.",
+    "url": `https://www.tuwabusiness.com/${locale}/services/legal-translation-services-in-qatar/`,
+    ...(dict?.reviews?.items?.length ? {
+      "review": dict.reviews.items.map((r) => ({
+        "@type": "Review",
+        "author": { "@type": "Person", "name": r.name },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "reviewBody": r.quote
+      }))
+    } : {})
+  };
+
+  const faqSchema = dict?.faq?.items?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": dict.faq.items.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  } : null;
+
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       {/* Section 1 - Hero Section */}
       <section className="relative min-h-[85vh] lg:min-h-[80vh] flex items-center pt-32 pb-16 lg:pt-28 lg:pb-12 overflow-hidden">
         <div className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
@@ -42,9 +84,9 @@ export default async function LegalTranslationPage({ params }) {
                 <h1 className="text-5xl sm:text-6xl lg:text-6xl xl:text-[4.5rem] font-bold leading-tight mb-4 lg:mb-6 text-white text-gradient-premium">
                   {dict?.hero?.title || "Trusted Legal Translation Services in Qatar"}
                 </h1>
-                <h2 className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
+                <p className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
                   {dict?.hero?.copy || "When Accuracy Is Not Optional"}
-                </h2>
+                </p>
                 <p className="text-lg sm:text-xl text-gray-300 mb-8 lg:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
                   {dict?.hero?.desc || "Professional translation services for documents across personal, legal, business, and official needs."}
                 </p>
@@ -65,12 +107,18 @@ export default async function LegalTranslationPage({ params }) {
             <div className="relative mt-8 lg:mt-0 lg:h-[500px] xl:h-[550px] flex items-center justify-center">
               <Reveal delay={0.4} width="100%">
                 <div className="relative w-full aspect-square max-w-md lg:max-w-[400px] xl:max-w-lg mx-auto">
-                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] animate-pulse" />
+                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] pointer-events-none" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/legal_translation_hero_minimal.jpg" 
-                    alt="Tuwa Translation Services" 
-                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 animate-float shadow-2xl shadow-primary-500/20"
+                    src="/images/legal_translation_hero_minimal.webp" 
+                    alt="Certified Legal Translation Services in Qatar - Tuwa Business Solutions" 
+                    title="Legal Translation Services in Doha, Qatar"
+                    width={850}
+                    height={850}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 shadow-2xl shadow-primary-500/20"
                   />
                 </div>
               </Reveal>

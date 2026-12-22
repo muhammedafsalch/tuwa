@@ -30,22 +30,58 @@ const tajawal = Tajawal({
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
+  "@id": "https://www.tuwabusiness.com/#organization",
   "name": "Tuwa Business Solutions",
-  "url": "https://www.tuwabusiness.com",
-  "logo": "https://www.tuwabusiness.com/new%20tuwa%20logo.png",
+  "alternateName": "Tuwa Translations and Business Services",
+  "url": "https://www.tuwabusiness.com/en/",
+  "logo": "https://www.tuwabusiness.com/new-tuwa-logo.webp",
+  "image": "https://www.tuwabusiness.com/og-image.png",
   "description": "Your Trusted Partner for Business Setup, PRO Services & Corporate Solutions in Qatar. Specialists in Company Formation, Debt Clearance, Translation Services, and more.",
+  "telephone": "+974 7732 3214",
+  "email": "info@tuwabusiness.com",
+  "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Matar Qadeem Street",
+    "streetAddress": "7H23+73C, Al Matar Al Qadeem Street (Matar Qadeem)",
     "addressLocality": "Doha",
+    "addressRegion": "Ad Dawhah",
     "addressCountry": "QA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 25.2506139,
+    "longitude": 51.5525755
+  },
+  "hasMap": "https://maps.app.goo.gl/gbSQ4TXG9TjGBkY16",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "08:30",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "16:30",
+      "closes": "22:00"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "23",
+    "bestRating": "5",
+    "worstRating": "1"
   },
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+974 7732 3214",
     "email": "info@tuwabusiness.com",
-    "contactType": "customer service"
+    "contactType": "customer service",
+    "areaServed": "QA",
+    "availableLanguage": ["English", "Arabic", "Malayalam"]
   },
   "sameAs": [
     "https://www.facebook.com/tuwatranslations/",
@@ -71,7 +107,6 @@ export async function generateMetadata({ params }) {
   return {
     metadataBase: new URL('https://www.tuwabusiness.com'),
     title: {
-      template: "%s | Tuwa Business Solutions",
       default: title,
     },
     description: description,
@@ -79,7 +114,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: title,
       description: description,
-      url: `https://www.tuwabusiness.com/${locale}`,
+      url: `https://www.tuwabusiness.com/${locale}/`,
       siteName: "Tuwa Business Solutions",
       locale: locale === 'ar' ? 'ar_QA' : locale === 'ml' ? 'ml_IN' : 'en_US',
       type: "website",

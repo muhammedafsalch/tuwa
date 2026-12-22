@@ -48,6 +48,7 @@ export async function generateMetadata({ params }) {
         'en': `https://www.tuwabusiness.com/en/blog/${canonicalSlug}/`,
         'ar': `https://www.tuwabusiness.com/ar/blog/${canonicalSlug}/`,
         'ml': `https://www.tuwabusiness.com/ml/blog/${canonicalSlug}/`,
+        'x-default': `https://www.tuwabusiness.com/en/blog/${canonicalSlug}/`,
       }
     },
     openGraph: {
@@ -87,10 +88,32 @@ export default async function BlogPostPage({ params }) {
     "debt-recovery-solutions",
     "moph-watheq-registration"
   ];
+  const canonicalSlug = slug === 'moph-registration-guide' ? 'moph-watheq-registration'
+    : slug === 'how-to-start-a-business-in-qatar-company-setup-guide' ? 'how-to-start-a-business-in-qatar'
+    : slug;
+
   const relatedSlugs = canonicalSlugs
-    .filter(s => s !== slug && !(slug === 'moph-registration-guide' && s === 'moph-watheq-registration') && !(slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && s === 'how-to-start-a-business-in-qatar'))
-    .sort(() => 0.5 - Math.random())
+    .filter(s => s !== canonicalSlug)
     .slice(0, 2);
+
+  const blogPostingSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "description": post.metaDesc || post.excerpt || `${post.title} - Tuwa Business Solutions Qatar`,
+    "image": post.image || "https://www.tuwabusiness.com/og-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": post.author || "Tuwa Business Solutions"
+    },
+    "publisher": {
+      "@id": "https://www.tuwabusiness.com/#organization"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.tuwabusiness.com/${locale}/blog/${canonicalSlug}/`
+    }
+  };
 
   const popularSearches = [
     {
@@ -133,6 +156,10 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <div className="flex flex-col pb-24 pt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }}
+      />
       {slug === 'how-to-start-a-business-in-qatar-company-setup-guide' && (
         <script
           dangerouslySetInnerHTML={{
@@ -141,7 +168,7 @@ export default async function BlogPostPage({ params }) {
         />
       )}
       <section className="container mx-auto px-6 relative z-10 max-w-4xl">
-        <Link href={`/${locale}/blog`} className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
+        <Link href={`/${locale}/blog/`} prefetch={false} className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
            <ArrowLeft size={16} /> {dict?.back || "Back to Blog"}
         </Link>
         
@@ -160,7 +187,16 @@ export default async function BlogPostPage({ params }) {
           <Reveal delay={0.1}>
             <div className="w-full h-[400px] lg:h-[500px] rounded-3xl overflow-hidden mb-12 relative border border-white/10">
                {/* eslint-disable-next-line @next/next/no-img-element */}
-               <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+               <img
+                 src={post.image}
+                 alt={`${post.title} - Tuwa Business Solutions Qatar`}
+                 width={1200}
+                 height={500}
+                 loading="eager"
+                 fetchPriority="high"
+                 decoding="sync"
+                 className="w-full h-full object-cover"
+               />
                <div className="absolute inset-0 bg-gradient-to-t from-[#070B17] to-transparent opacity-80" />
             </div>
           </Reveal>
@@ -192,11 +228,11 @@ export default async function BlogPostPage({ params }) {
                 const relatedPost = blogContent[relatedSlug];
                 if (!relatedPost) return null;
                 return (
-                  <Link href={`/${locale}/blog/${relatedSlug}`} key={relatedSlug} className="block h-full">
+                  <Link href={`/${locale}/blog/${relatedSlug}/`} prefetch={false} key={relatedSlug} className="block h-full">
                     <GlassCard className="h-full flex flex-col group p-6 cursor-pointer hover:border-primary-500/30 transition-colors">
                       <div className="w-full h-40 rounded-xl overflow-hidden mb-6 relative">
                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                         <img src={relatedPost.image} alt={relatedPost.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                         <img src={relatedPost.image} alt={`${relatedPost.title} - Tuwa Business Qatar`} width={600} height={160} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                       </div>
                       <h4 className="text-lg font-bold text-white mb-3 group-hover:text-primary-400 transition-colors line-clamp-2">
                         {relatedPost.title}

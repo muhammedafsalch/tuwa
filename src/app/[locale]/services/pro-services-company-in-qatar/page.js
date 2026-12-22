@@ -45,7 +45,18 @@ export async function generateMetadata({ params }) {
     title: "PRO Services in Qatar | Tuwa Business",
     description: "Get reliable PRO services in Qatar with Tuwa Business. We handle company documentation, government approvals, licence renewals and Qatar visa procedures.",
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/services/pro-services-company-in-qatar/`
+      canonical: `https://www.tuwabusiness.com/${locale}/services/pro-services-company-in-qatar/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/services/pro-services-company-in-qatar/',
+        'ar': 'https://www.tuwabusiness.com/ar/services/pro-services-company-in-qatar/',
+        'ml': 'https://www.tuwabusiness.com/ml/services/pro-services-company-in-qatar/',
+        'x-default': 'https://www.tuwabusiness.com/en/services/pro-services-company-in-qatar/',
+      }
+    },
+    openGraph: {
+      title: "PRO Services in Qatar | Tuwa Business",
+      description: "Get reliable PRO services in Qatar with Tuwa Business. We handle company documentation, government approvals, licence renewals and Qatar visa procedures.",
+      url: `https://www.tuwabusiness.com/${locale}/services/pro-services-company-in-qatar/`,
     }
   };
 }
@@ -57,8 +68,82 @@ export function generateStaticParams() {
 export default async function ProServicesPage({ params }) {
   const { locale } = await params;
 
+  const faqItems = [
+    {
+      question: "What PRO services does Tuwa Business offer in Qatar?",
+      answer: "Tuwa Business provides support with company formation, commercial registration, licence renewals, visa and QID procedures, work permits, document attestation, government approvals, regulatory documentation and other administrative requirements."
+    },
+    {
+      question: "Which types of businesses can use your PRO services?",
+      answer: "We support small and medium-sized businesses, mainland companies, free-zone businesses, restaurants, food establishments, clinics, medical centres, trading companies, contracting businesses and industrial companies."
+    },
+    {
+      question: "Can you assist with visa applications and Qatar ID procedures?",
+      answer: "Yes. We assist with visa applications, QID applications, renewals and replacements, work permits, employee status changes and other related immigration formalities."
+    },
+    {
+      question: "How long does visa processing usually take?",
+      answer: "The typical processing time is around 7–10 days. However, the actual timeline depends on the visa type, eligibility requirements, document completeness and the relevant authority's processing procedures."
+    },
+    {
+      question: "Do you provide document attestation and legal translation services?",
+      answer: "Yes. We assist with document preparation, certified legal translation, attestation and submission to the relevant authorities, depending on the requirements."
+    },
+    {
+      question: "Do you offer monthly PRO service packages?",
+      answer: "Yes. We provide customised monthly PRO packages for small, medium and large businesses, offering ongoing administrative support without the expense of maintaining a full-time in-house PRO employee."
+    },
+    {
+      question: "How will I receive updates about my applications?",
+      answer: "We create a dedicated WhatsApp group to share progress-based updates about applications, approvals, renewals and other ongoing procedures."
+    },
+    {
+      question: "What happens if an application is delayed or requires corrections?",
+      answer: "We identify the issue, inform you about any additional requirements and assist with the necessary corrections or documents. We also coordinate resubmissions and follow up with the relevant authority."
+    },
+    {
+      question: "Can you handle urgent PRO requirements?",
+      answer: "Yes. We assess urgent requests based on their deadlines, prioritise critical cases and initiate the required procedures promptly while keeping you informed of progress."
+    }
+  ];
+
+  const reviews = [
+    { name: "Aisha Rahman", quote: "Tuwa Business made managing our documentation and government procedures much easier. Their team was helpful, responsive, and clear throughout the process." },
+    { name: "Mohammed Faisal", quote: "We appreciate the team's consistent follow-ups and professional approach. Their support helped us manage our business formalities more efficiently." },
+    { name: "Daniel Thomas", quote: "The team provided clear guidance on the documents and procedures required. Communication was smooth, and we received regular updates on our applications." }
+  ];
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "PRO Services & Government Liaison in Qatar",
+    "serviceType": "Corporate PRO Services",
+    "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Qatar" },
+    "description": "Get reliable PRO services in Qatar with Tuwa Business. We handle company documentation, government approvals, licence renewals and Qatar visa procedures.",
+    "url": `https://www.tuwabusiness.com/${locale}/services/pro-services-company-in-qatar/`,
+    "review": reviews.map((r) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": r.name },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": r.quote
+    }))
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  };
+
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {/* Hero Section */}
       <section className="relative min-h-[85vh] lg:min-h-[80vh] flex items-center pt-32 pb-16 lg:pt-28 lg:pb-12 overflow-hidden">
         <div className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
@@ -68,9 +153,9 @@ export default async function ProServicesPage({ params }) {
                 <h1 className="text-5xl sm:text-6xl lg:text-6xl xl:text-[4.5rem] font-bold leading-tight mb-4 lg:mb-6 text-white text-gradient-premium">
                   Trusted PRO Services in Qatar
                 </h1>
-                <h2 className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
+                <p className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
                   Less Paperwork and More Progress for Your Business.
-                </h2>
+                </p>
                 <p className="text-lg sm:text-xl text-gray-300 mb-8 lg:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
                   Simplifying government procedures, documentation, and essential business formalities across Qatar.
                 </p>
@@ -91,12 +176,18 @@ export default async function ProServicesPage({ params }) {
             <div className="relative mt-8 lg:mt-0 lg:h-[500px] xl:h-[550px] flex items-center justify-center">
               <Reveal delay={0.4} width="100%">
                 <div className="relative w-full aspect-square max-w-md lg:max-w-[400px] xl:max-w-lg mx-auto">
-                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] animate-pulse" />
+                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] pointer-events-none" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/pro_services_hero.jpg" 
-                    alt="Trusted PRO Services Company in Qatar" 
-                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 animate-float shadow-2xl shadow-primary-500/20"
+                    src="/images/pro_services_hero.webp" 
+                    alt="PRO Services and Government Liaison Support in Qatar - Tuwa Business Solutions" 
+                    title="PRO Services Company in Doha, Qatar"
+                    width={850}
+                    height={850}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 shadow-2xl shadow-primary-500/20"
                   />
                 </div>
               </Reveal>

@@ -75,8 +75,8 @@ const About = () => {
               className="relative aspect-square sm:aspect-auto sm:h-[700px] rounded-[4rem] overflow-hidden border border-white/10 group shadow-premium"
             >
               <Image 
-                src="/images/image1.jpeg" 
-                alt="TUWA Leadership" 
+                src="/images/image1.webp" 
+                alt="Tuwa Business Solutions Leadership - Business Setup and PRO Services in Qatar" 
                 fill 
                 className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-105 group-hover:scale-100"
               />

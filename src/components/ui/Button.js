@@ -8,7 +8,8 @@ export default function Button({
   variant = "primary", 
   className = "", 
   onClick,
-  type = "button"
+  type = "button",
+  disabled = false
 }) {
   const baseStyles = "relative inline-flex items-center justify-center rounded-full font-semibold transition-all overflow-hidden group";
   
@@ -32,7 +33,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={`${baseStyles} ${variants[variant]} ${defaultPadding} ${className}`}>
+      <Link href={href} prefetch={false} className={`${baseStyles} ${variants[variant]} ${defaultPadding} ${className}`}>
         {Content}
       </Link>
     );
@@ -40,8 +41,9 @@ export default function Button({
 
   return (
     <motion.button
-      whileTap={{ scale: 0.95 }}
+      whileTap={disabled ? undefined : { scale: 0.95 }}
       type={type}
+      disabled={disabled}
       onClick={onClick}
       className={`${baseStyles} ${variants[variant]} ${defaultPadding} ${className}`}
     >

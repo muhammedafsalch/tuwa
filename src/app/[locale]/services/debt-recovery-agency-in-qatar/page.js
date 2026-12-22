@@ -39,7 +39,18 @@ export async function generateMetadata({ params }) {
     title: "Debt Recovery Agency in Qatar | Tuwa Business Services",
     description: "Looking for a debt recovery agency in Qatar? Tuwa Business Services helps businesses recover unpaid invoices and outstanding commercial debts.",
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/services/debt-recovery-agency-in-qatar/`
+      canonical: `https://www.tuwabusiness.com/${locale}/services/debt-recovery-agency-in-qatar/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/services/debt-recovery-agency-in-qatar/',
+        'ar': 'https://www.tuwabusiness.com/ar/services/debt-recovery-agency-in-qatar/',
+        'ml': 'https://www.tuwabusiness.com/ml/services/debt-recovery-agency-in-qatar/',
+        'x-default': 'https://www.tuwabusiness.com/en/services/debt-recovery-agency-in-qatar/',
+      }
+    },
+    openGraph: {
+      title: "Debt Recovery Agency in Qatar | Tuwa Business Services",
+      description: "Looking for a debt recovery agency in Qatar? Tuwa Business Services helps businesses recover unpaid invoices and outstanding commercial debts.",
+      url: `https://www.tuwabusiness.com/${locale}/services/debt-recovery-agency-in-qatar/`,
     }
   };
 }
@@ -51,8 +62,95 @@ export function generateStaticParams() {
 export default async function DebtRecoveryAgencyPage({ params }) {
   const { locale } = await params;
 
+  const faqItems = [
+    {
+      question: "What types of debts does Tuwa Business Services help recover in Qatar?",
+      answer: "We assist businesses with recovering unpaid commercial invoices, contractual payments, supplier dues, service fees, rent arrears and bounced cheque-related debts. Disputed claims may also be considered if sufficient supporting documents are available."
+    },
+    {
+      question: "What is the minimum debt amount required for recovery?",
+      answer: "The general minimum amount for accepting a debt recovery case is QAR 15,000. There is no fixed maximum limit. Each case is assessed based on its documents, nature and recovery prospects."
+    },
+    {
+      question: "What documents are required to initiate a debt recovery case?",
+      answer: "Commonly required documents include invoices, statements of account, purchase orders, delivery notes, balance confirmations and relevant email correspondence. Additional documents may be requested depending on the case."
+    },
+    {
+      question: "How long does the debt recovery process take in Qatar?",
+      answer: "The process may take approximately six months, depending on the complexity of the case, availability of documents, debtor response, settlement negotiations and legal proceedings. The actual timeline may vary."
+    },
+    {
+      question: "Does Tuwa Business Services handle legal proceedings for debt recovery?",
+      answer: "We assist with legal documentation, case filing coordination and follow-ups through appropriate legal channels and qualified legal professionals where required. We also provide follow-up support regarding court judgment execution procedures."
+    },
+    {
+      question: "Can Tuwa help recover debts arising from bounced cheques?",
+      answer: "Yes. We assist businesses with bounced cheque-related debt recovery by reviewing supporting documents and coordinating the appropriate recovery procedures."
+    },
+    {
+      question: "Are disputed commercial debts eligible for recovery?",
+      answer: "Yes. Disputed debts may be considered if the creditor has sufficient supporting documents to establish the payment claim. Each case is reviewed individually before acceptance."
+    },
+    {
+      question: "How much does debt recovery service cost in Qatar?",
+      answer: "The applicable fees depend on the debt amount, case complexity and recovery requirements. Our team explains the proposed fees and process before proceeding with a case."
+    },
+    {
+      question: "Will I receive updates during the debt recovery process?",
+      answer: "Yes. A dedicated point of contact provides progress updates through WhatsApp, phone or email, keeping you informed about important developments and next steps."
+    },
+    {
+      question: "Is debt recovery guaranteed?",
+      answer: "No. Recovery cannot be guaranteed, as the outcome depends on the supporting evidence, debtor's financial circumstances, response and applicable legal procedures."
+    },
+    {
+      question: "Does Tuwa Business Services provide debt recovery outside Qatar?",
+      answer: "Our debt recovery services are currently focused on cases within Qatar. We do not provide cross-border debt recovery services."
+    },
+    {
+      question: "How can I start a debt recovery case with Tuwa Business Services?",
+      answer: "Contact our team with details of the outstanding debt and available supporting documents. We will review the information, assess the case, and explain the possible recovery approach."
+    }
+  ];
+
+  const reviews = [
+    { name: "Ahmed Rahman", quote: "Tuwa Business Services handled our debt recovery matter professionally. Their communication was clear, and they kept us informed about the progress at every stage." },
+    { name: "Faisal Mohammed", quote: "The team followed a structured approach to our outstanding payments and explained the available options clearly. We appreciated their regular updates and professional support." },
+    { name: "Joseph Mathew", quote: "Working with Tuwa Business Services was a positive experience. They reviewed our documents carefully and guided us through the recovery process with transparency." },
+    { name: "Salman Khalid", quote: "Tuwa provided consistent support in addressing our overdue commercial payments. Their team was approachable, responsive, and professional throughout the process." }
+  ];
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Commercial Debt Recovery Services in Qatar",
+    "serviceType": "Debt Recovery Agency",
+    "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Qatar" },
+    "description": "Looking for a debt recovery agency in Qatar? Tuwa Business Services helps businesses recover unpaid invoices and outstanding commercial debts.",
+    "url": `https://www.tuwabusiness.com/${locale}/services/debt-recovery-agency-in-qatar/`,
+    "review": reviews.map((r) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": r.name },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": r.quote
+    }))
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
+  };
+
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {/* Hero Section */}
       <section className="relative min-h-[85vh] lg:min-h-[80vh] flex items-center pt-32 pb-16 lg:pt-28 lg:pb-12 overflow-hidden">
         <div className="container max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 relative z-10">
@@ -62,9 +160,9 @@ export default async function DebtRecoveryAgencyPage({ params }) {
                 <h1 className="text-5xl sm:text-6xl lg:text-6xl xl:text-[4.5rem] font-bold leading-tight mb-4 lg:mb-6 text-white text-gradient-premium">
                   Professional Debt Recovery Agency in Qatar
                 </h1>
-                <h2 className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
+                <p className="text-2xl sm:text-3xl text-primary-400 font-semibold mb-4 lg:mb-6">
                   Your Outstanding Payments Deserve a Way Forward.
-                </h2>
+                </p>
                 <p className="text-lg sm:text-xl text-gray-300 mb-8 lg:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
                   Get the right support to pursue unpaid invoices, resolve payment delays and recover outstanding business debts.
                 </p>
@@ -85,12 +183,18 @@ export default async function DebtRecoveryAgencyPage({ params }) {
             <div className="relative mt-8 lg:mt-0 lg:h-[500px] xl:h-[550px] flex items-center justify-center">
               <Reveal delay={0.4} width="100%">
                 <div className="relative w-full aspect-square max-w-md lg:max-w-[400px] xl:max-w-lg mx-auto">
-                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] animate-pulse" />
+                  <div className="absolute inset-0 bg-primary-600/30 rounded-full blur-[100px] pointer-events-none" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/debt_recovery_hero.jpg" 
-                    alt="Tuwa Debt Recovery Agency in Qatar" 
-                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 animate-float shadow-2xl shadow-primary-500/20"
+                    src="/images/debt_recovery_hero.webp" 
+                    alt="Commercial Debt Recovery Agency and Unpaid Invoice Collection in Qatar - Tuwa Business" 
+                    title="Debt Recovery Agency in Doha, Qatar"
+                    width={850}
+                    height={850}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] border border-white/10 shadow-2xl shadow-primary-500/20"
                   />
                 </div>
               </Reveal>

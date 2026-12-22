@@ -23,10 +23,16 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title,
       description,
-      url: `https://www.tuwabusiness.com/${locale}/about-us`
+      url: `https://www.tuwabusiness.com/${locale}/about-us/`
     },
     alternates: {
-      canonical: `https://www.tuwabusiness.com/${locale}/about-us/`
+      canonical: `https://www.tuwabusiness.com/${locale}/about-us/`,
+      languages: {
+        'en': 'https://www.tuwabusiness.com/en/about-us/',
+        'ar': 'https://www.tuwabusiness.com/ar/about-us/',
+        'ml': 'https://www.tuwabusiness.com/ml/about-us/',
+        'x-default': 'https://www.tuwabusiness.com/en/about-us/',
+      }
     }
   };
 }
@@ -65,7 +71,7 @@ export default async function AboutPage({ params }) {
               <div className="w-14 h-14 rounded-2xl bg-gradient-premium flex items-center justify-center text-white mb-6">
                 <Target size={28} />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4">{dict?.mission?.title || "Our Mission"}</h3>
+              <h2 className="text-2xl font-bold text-white mb-4">{dict?.mission?.title || "Our Mission"}</h2>
               <p className="text-gray-400 leading-relaxed">
                 {dict?.mission?.desc || "To empower businesses and individuals by providing seamless, transparent, and efficient corporate solutions. We strive to handle the bureaucracy and administrative hurdles so our clients can focus on what they do best: growing their business."}
               </p>
@@ -77,7 +83,7 @@ export default async function AboutPage({ params }) {
               <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent-400 mb-6">
                 <Eye size={28} />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4">{dict?.vision?.title || "Our Vision"}</h3>
+              <h2 className="text-2xl font-bold text-white mb-4">{dict?.vision?.title || "Our Vision"}</h2>
               <p className="text-gray-400 leading-relaxed">
                 {dict?.vision?.desc || "To be the leading and most trusted corporate service provider in Qatar, recognized for our uncompromising integrity, innovative solutions, and exceptional client satisfaction across all industries."}
               </p>
@@ -108,7 +114,7 @@ export default async function AboutPage({ params }) {
               <Reveal key={i} delay={i * 0.1}>
                 <GlassCard className="text-center p-6 hover:bg-white/5 transition-colors h-full flex flex-col items-center justify-center gap-4">
                   <value.icon className="text-primary-400" size={32} />
-                  <h4 className="font-bold text-white">{value.title}</h4>
+                  <h3 className="font-bold text-white">{value.title}</h3>
                 </GlassCard>
               </Reveal>
             ))}

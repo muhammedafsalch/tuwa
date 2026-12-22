@@ -21,7 +21,7 @@
     "services_list_4": "Document Attestation",
     "services_list_5": "Debt Recovery",
     "contact_title": "Contact Us",
-    "address": "Matar Qadeem Street, Doha, Qatar",
+    "address": "7H23+73C, Al Matar Al Qadeem Street, Doha, Qatar",
     "rights": "Tuwa Business Solutions. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service"
@@ -30,6 +30,7 @@
     "hero": {
       "badge": "Trusted. Professional. Reliable.",
       "title_1": "Your Trusted Partner for",
+      "highlight": "Business Setup & PRO Services",
       "title_2": "in Qatar",
       "desc": "Helping entrepreneurs, startups, SMEs and enterprises establish and grow their business in Qatar through professional, transparent and reliable business services.",
       "btn_primary": "Start Your Business Today",
@@ -323,7 +324,7 @@
     "info": {
       "title": "Contact Information",
       "office": "Our Office",
-      "office_val": "Matar Qadeem Street, Doha, State of Qatar",
+      "office_val": "7H23+73C, Al Matar Al Qadeem Street, Doha, State of Qatar",
       "phone": "Phone & WhatsApp",
       "email": "Email Us",
       "hours": "Working Hours",

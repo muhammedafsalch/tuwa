@@ -79,10 +79,13 @@ export default async function CoreAdvantagePage({ params }) {
         <Reveal delay={0.4}>
           <div className="mt-16 text-center">
              <GlassCard className="max-w-2xl mx-auto p-10 bg-primary-900/20 border-primary-500/30 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay pointer-events-none" />
-                <h3 className="text-2xl font-bold text-white mb-4 relative z-10">{dict?.cta?.title || "Experience the difference today"}</h3>
+                <div
+                  className="absolute inset-0 opacity-20 pointer-events-none"
+                  style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+                />
+                <h2 className="text-2xl font-bold text-white mb-4 relative z-10">{dict?.cta?.title || "Experience the difference today"}</h2>
                 <p className="text-gray-300 mb-8 relative z-10">{dict?.cta?.desc || "Partner with the most reliable corporate service provider in Qatar."}</p>
-                <Button href={`/${locale}/contact`} variant="primary">{dict?.cta?.btn || "Get Started"}</Button>
+                <Button href={`/${locale}/contact/`} variant="primary">{dict?.cta?.btn || "Get Started"}</Button>
              </GlassCard>
           </div>
         </Reveal>

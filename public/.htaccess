@@ -1,6 +1,59 @@
+ErrorDocument 404 /404.html
+
+# Ensure proper MIME types for fonts, WebP, and static assets
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType font/ttf .ttf
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# Enable GZIP / Deflate compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml font/woff2 font/woff
+</IfModule>
+
+# Browser & Edge Caching Headers
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2|woff|ttf|webp|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|mjs)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Prevent any rewrite loop on error documents or internal files
+  RewriteCond %{ENV:REDIRECT_STATUS} !^$
+  RewriteRule ^ - [L]
+
+  RewriteRule ^(404\.html|404\.shtml|_not-found|api-contact\.php|robots\.txt|sitemap\.xml|favicon\.ico).*$ - [L]
+  RewriteRule ^.*\.shtml$ - [L]
 
   # 1. Redirect root / to /en/
   RewriteRule ^$ /en/ [R=301,L]
@@ -23,23 +76,13 @@
   RewriteRule ^blog/how-to-start-a-business-in-qatar-company-setup-guide/?$ /en/blog/how-to-start-a-business-in-qatar/ [R=301,L]
   RewriteRule ^(en|ar|ml)/blog/how-to-start-a-business-in-qatar-company-setup-guide/?$ /$1/blog/how-to-start-a-business-in-qatar/ [R=301,L]
 
-  # 5. Redirect all non-locale /services and /services/* to /en/services/.../
+  # 5. Redirect all known non-locale pages explicitly (avoids looping unknown paths into /en/404)
   RewriteRule ^services/?$ /en/services/ [R=301,L]
-  RewriteRule ^services/(.+?)/?$ /en/services/$1/ [R=301,L]
+  RewriteRule ^services/(business-setup-agency-in-qatar|pro-services-company-in-qatar|legal-translation-services-in-qatar|document-attestation|debt-recovery-agency-in-qatar|immigration-services)/?$ /en/services/$1/ [R=301,L]
 
-  # 6. Redirect all non-locale /blog and /blog/* to /en/blog/.../
   RewriteRule ^blog/?$ /en/blog/ [R=301,L]
-  RewriteRule ^blog/(.+?)/?$ /en/blog/$1/ [R=301,L]
+  RewriteRule ^blog/(how-to-start-a-business-in-qatar|start-a-company-in-qatar|business-licensing-guide|importance-of-certified-translation|document-attestation-process|debt-recovery-solutions|moph-watheq-registration)/?$ /en/blog/$1/ [R=301,L]
 
-  # 7. Redirect /about to /en/about-us/ and other standard pages without /en/
   RewriteRule ^about/?$ /en/about-us/ [R=301,L]
   RewriteRule ^(about-us|contact|request-quote|careers|our-process|industries-we-serve|core-advantage|privacy|terms|interior)/?$ /en/$1/ [R=301,L]
-
-  # 8. Catch-all for any other non-locale path (excluding existing files, _next, images, posters)
-  RewriteCond %{REQUEST_URI} !^/(en|ar|ml)(/|$)
-  RewriteCond %{REQUEST_URI} !^/_next(/|$)
-  RewriteCond %{REQUEST_URI} !^/(images|posters)(/|$)
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.+?)/?$ /en/$1/ [R=301,L]
 </IfModule>

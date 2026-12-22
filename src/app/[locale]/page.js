@@ -6,7 +6,6 @@ import Posters from "@/components/Posters";
 import { CheckCircle2, TrendingUp, ShieldCheck, Briefcase, Users, FileText, ArrowRight, ArrowUpRight, Building2, MapPin, Phone, Mail, Clock, Award, Star, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import FAQAccordion from "@/components/ui/FAQAccordion";
-import TypewriterText from "@/components/animations/TypewriterText";
 
 const faqItems = [
   { question: "How long does company formation in Qatar take?", answer: "Typically, business setup in Qatar takes 2-4 weeks depending on the license type and ministry approvals. Our team accelerates this for Company formation qatar by handling all bureaucracy upfront." },
@@ -30,10 +29,114 @@ export default async function Home({ params }) {
   const dictObj = await getDictionary(locale);
   const dict = dictObj.home;
 
+  const activeFaqItems = dict?.faq?.items || faqItems;
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": activeFaqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  };
+
+  const servicesSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Corporate & Business Setup Services in Qatar",
+    "itemListElement": [
+      {
+        "@type": "Service",
+        "position": 1,
+        "name": dict?.services?.s1?.title || "Business Setup in Qatar",
+        "description": dict?.services?.s1?.desc || "End-to-end company formation and registration services in Qatar.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/business-setup-agency-in-qatar/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      },
+      {
+        "@type": "Service",
+        "position": 2,
+        "name": dict?.services?.s2?.title || "PRO Services in Qatar",
+        "description": dict?.services?.s2?.desc || "Government liaison, visa processing, and documentation services in Qatar.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/pro-services-company-in-qatar/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      },
+      {
+        "@type": "Service",
+        "position": 3,
+        "name": dict?.services?.s3?.title || "Certified Legal Translation in Qatar",
+        "description": dict?.services?.s3?.desc || "Certified legal translation for official, personal, and corporate documents.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/legal-translation-services-in-qatar/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      },
+      {
+        "@type": "Service",
+        "position": 4,
+        "name": dict?.services?.s4?.title || "Document Attestation in Qatar",
+        "description": dict?.services?.s4?.desc || "MOFA, embassy, and ministry document attestation services.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/document-attestation/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      },
+      {
+        "@type": "Service",
+        "position": 5,
+        "name": dict?.services?.s5?.title || "Debt Recovery Agency in Qatar",
+        "description": dict?.services?.s5?.desc || "Professional and legally compliant commercial debt recovery services.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/debt-recovery-agency-in-qatar/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      },
+      {
+        "@type": "Service",
+        "position": 6,
+        "name": dict?.services?.s6?.title || "Immigration Services in Qatar",
+        "description": dict?.services?.s6?.desc || "Residency visa, QID, and labour approval services in Qatar.",
+        "url": `https://www.tuwabusiness.com/${locale}/services/immigration-services/`,
+        "provider": { "@id": "https://www.tuwabusiness.com/#organization" },
+        "areaServed": { "@type": "Country", "name": "Qatar" }
+      }
+    ]
+  };
+
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://www.tuwabusiness.com/#organization",
+    "review": testimonials.map((t) => ({
+      "@type": "Review",
+      "author": { "@type": "Person", "name": t.name },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      },
+      "reviewBody": t.quote
+    }))
+  };
+
   return (
     <div className="flex flex-col gap-24 lg:gap-32 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+      />
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-24 overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center pt-24 overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-2xl">
@@ -45,12 +148,11 @@ export default async function Home({ params }) {
               </Reveal>
               
               <Reveal delay={0.1}>
-                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold leading-tight mb-4 lg:mb-6 text-white">
-                  {dict?.hero?.title_1 || "Your Trusted Partner for"} <br/>
-                  <TypewriterText 
-                    words={["Corporate Solutions", "Business Setup", "PRO Services", "Legal Translation", "Document Attestation", "Debt Recovery", "Immigration Services"]} 
-                    className="text-gradient-premium"
-                  /><br/>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4 lg:mb-6 text-white">
+                  {dict?.hero?.title_1 || "Your Trusted Partner for"}{" "}
+                  <span className="text-gradient-premium">
+                    {dict?.hero?.highlight || "Business Setup & PRO Services"}
+                  </span>{" "}
                   {dict?.hero?.title_2 || "in Qatar"}
                 </h1>
                 <p className="text-base sm:text-lg text-gray-300 mb-6 lg:mb-10 leading-relaxed max-w-xl">
@@ -60,21 +162,27 @@ export default async function Home({ params }) {
 
               <Reveal delay={0.3}>
                 <div className="flex flex-col sm:flex-row gap-4 lg:gap-6">
-                  <Button href={`/${locale}/request-quote`} variant="primary" className="w-full sm:w-auto text-sm sm:text-base px-6 py-3 lg:px-8 lg:py-4">{dict?.hero?.btn_primary || "Start Your Business Today"}</Button>
-                  <Button href={`/${locale}/contact`} variant="outline" className="w-full sm:w-auto text-sm sm:text-base px-6 py-3 lg:px-8 lg:py-4">{dict?.hero?.btn_secondary || "Free Consultation"}</Button>
+                  <Button href={`/${locale}/request-quote/`} variant="primary" className="w-full sm:w-auto text-sm sm:text-base px-6 py-3 lg:px-8 lg:py-4">{dict?.hero?.btn_primary || "Start Your Business Today"}</Button>
+                  <Button href={`/${locale}/contact/`} variant="outline" className="w-full sm:w-auto text-sm sm:text-base px-6 py-3 lg:px-8 lg:py-4">{dict?.hero?.btn_secondary || "Free Consultation"}</Button>
                 </div>
               </Reveal>
             </div>
 
-            <div className="relative mt-8 lg:mt-0 lg:h-[600px] flex items-center justify-center">
+            <div className="relative mt-8 lg:mt-0 lg:h-[560px] flex items-center justify-center">
               <Reveal delay={0.4} width="100%">
                 <div className="relative w-full aspect-square max-w-md mx-auto">
-                  <div className="absolute inset-0 bg-primary-600/20 rounded-full blur-3xl animate-pulse" />
+                  <div className="absolute inset-0 bg-primary-600/20 rounded-full blur-3xl pointer-events-none" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
-                    src="/images/home_hero_minimal.jpg" 
-                    alt="Tuwa Corporate Solutions" 
-                    className="relative z-10 w-full h-full object-cover rounded-[2rem] animate-float drop-shadow-2xl border border-white/10"
+                    src="/images/home_hero_minimal.webp" 
+                    alt="Business Setup, PRO Services, Legal Translation and Debt Recovery in Qatar - Tuwa Business Solutions" 
+                    title="Tuwa Business Solutions - Corporate Services in Doha, Qatar"
+                    width={850}
+                    height={850}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="relative z-10 w-full h-full object-cover rounded-[2rem] drop-shadow-2xl border border-white/10"
                   />
                   
                   {/* Floating Elements */}
@@ -120,7 +228,7 @@ export default async function Home({ params }) {
             ].map((stat, i) => (
               <div key={i} className="p-8 text-center bg-white/[0.02] hover:bg-white/[0.05] transition-colors">
                 <Reveal delay={i * 0.1}>
-                  <h3 className="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.number}</h3>
+                  <p className="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.number}</p>
                   <p className="text-primary-400 font-medium">{stat.label}</p>
                 </Reveal>
               </div>
@@ -149,7 +257,7 @@ export default async function Home({ params }) {
           ].map((service, i) => (
             <div key={service.slug} id={service.slug} className="scroll-mt-28 h-full">
               <Reveal delay={i * 0.1} fullHeight>
-                <Link href={`/${locale}/services/${service.slug}`} className="block h-full group">
+                <Link href={`/${locale}/services/${service.slug}/`} prefetch={false} className="block h-full group">
                   <GlassCard className="h-full flex flex-col cursor-pointer hover:border-primary-500/30 hover:bg-white/[0.03] transition-all">
                     <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-400 mb-6 group-hover:scale-110 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300">
                       <service.icon size={24} />
@@ -166,7 +274,7 @@ export default async function Home({ params }) {
           ))}
         </div>
         <div className="mt-12 text-center">
-           <Button href={`/${locale}/services`} variant="outline">{dict?.services?.btn || "View All Services"}</Button>
+           <Button href={`/${locale}/services/`} variant="outline">{dict?.services?.btn || "View All Services"}</Button>
         </div>
       </section>
 
@@ -230,7 +338,7 @@ export default async function Home({ params }) {
               </div>
               <h2 className="text-3xl lg:text-5xl font-bold text-white mb-4">{dict?.core?.title || "The TUWA Difference"}</h2>
               <p className="text-gray-300 text-lg mb-8">{dict?.core?.desc || "Full Spectrum Compliance. Accelerated Delivery. Zero Hidden Costs."}</p>
-              <Button href={`/${locale}/core-advantage`} variant="primary" className="px-8 py-4 text-lg">{dict?.core?.btn || "Discover Our Advantages"}</Button>
+              <Button href={`/${locale}/core-advantage/`} variant="primary" className="px-8 py-4 text-lg">{dict?.core?.btn || "Discover Our Advantages"}</Button>
             </Reveal>
           </div>
           
@@ -238,28 +346,28 @@ export default async function Home({ params }) {
             <Reveal delay={0.2}>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-primary-500/30 transition-colors group h-full">
                  <ShieldCheck size={32} className="text-primary-400 mb-3 group-hover:scale-110 transition-transform" />
-                 <h4 className="text-white font-bold text-lg">{dict?.core?.i1?.title || "100% Secure"}</h4>
+                 <h3 className="text-white font-bold text-lg">{dict?.core?.i1?.title || "100% Secure"}</h3>
                  <p className="text-gray-400 text-sm">{dict?.core?.i1?.desc || "Legally compliant"}</p>
               </div>
             </Reveal>
             <Reveal delay={0.3}>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-primary-500/30 transition-colors group h-full">
                  <Clock size={32} className="text-primary-400 mb-3 group-hover:scale-110 transition-transform" />
-                 <h4 className="text-white font-bold text-lg">{dict?.core?.i2?.title || "Fast Track"}</h4>
+                 <h3 className="text-white font-bold text-lg">{dict?.core?.i2?.title || "Fast Track"}</h3>
                  <p className="text-gray-400 text-sm">{dict?.core?.i2?.desc || "Accelerated setup"}</p>
               </div>
             </Reveal>
             <Reveal delay={0.4}>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-primary-500/30 transition-colors group h-full">
                  <TrendingUp size={32} className="text-primary-400 mb-3 group-hover:scale-110 transition-transform" />
-                 <h4 className="text-white font-bold text-lg">{dict?.core?.i3?.title || "Growth"}</h4>
+                 <h3 className="text-white font-bold text-lg">{dict?.core?.i3?.title || "Growth"}</h3>
                  <p className="text-gray-400 text-sm">{dict?.core?.i3?.desc || "Business expansion"}</p>
               </div>
             </Reveal>
             <Reveal delay={0.5}>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:border-primary-500/30 transition-colors group h-full">
                  <Users size={32} className="text-primary-400 mb-3 group-hover:scale-110 transition-transform" />
-                 <h4 className="text-white font-bold text-lg">{dict?.core?.i4?.title || "Expert PRO"}</h4>
+                 <h3 className="text-white font-bold text-lg">{dict?.core?.i4?.title || "Expert PRO"}</h3>
                  <p className="text-gray-400 text-sm">{dict?.core?.i4?.desc || "Dedicated team"}</p>
               </div>
             </Reveal>
@@ -271,7 +379,7 @@ export default async function Home({ params }) {
       <section className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <Reveal>
-            <h4 className="text-primary-400 font-bold tracking-widest text-sm uppercase mb-4">{dict?.feedback?.badge || "Client Feedback"}</h4>
+            <p className="text-primary-400 font-bold tracking-widest text-sm uppercase mb-4">{dict?.feedback?.badge || "Client Feedback"}</p>
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">{dict?.feedback?.title_1 || "CORPORATE"} <span className="text-gradient-premium">{dict?.feedback?.title_2 || "TRUST"}</span></h2>
             <div className="flex justify-center">
               <a
@@ -286,7 +394,7 @@ export default async function Home({ params }) {
                   <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                   <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                 </svg>
-                <span className="font-semibold text-yellow-400">5.0 ★</span>
+                <span className="font-semibold text-yellow-400">4.9 ★</span>
                 <span>Rated on Google</span>
                 <span className="text-gray-400 group-hover:text-primary-400 underline underline-offset-2 ml-1">View Google Profile</span>
                 <ArrowUpRight size={14} className="text-primary-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -307,20 +415,22 @@ export default async function Home({ params }) {
                     href="https://maps.app.goo.gl/gbSQ4TXG9TjGBkY16"
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="View on Google"
+                    title="View on Google Business Profile"
+                    aria-label={`View ${t.name} review on Google Business Profile`}
                     className="opacity-80 hover:opacity-100 hover:scale-110 transition-all"
                   >
-                    <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                       <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
                       <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                       <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                     </svg>
+                    <span className="sr-only">View Google Business Profile</span>
                   </a>
                 </div>
-                <p className="text-gray-300 italic mb-8 flex-grow">"{t.quote}"</p>
+                <p className="text-gray-300 italic mb-8 flex-grow">&ldquo;{t.quote}&rdquo;</p>
                 <div>
-                  <h4 className="text-white font-bold text-lg uppercase">{t.name}</h4>
+                  <h3 className="text-white font-bold text-lg uppercase">{t.name}</h3>
                   <p className="text-primary-400 text-sm font-semibold uppercase">{t.title}</p>
                 </div>
               </GlassCard>
@@ -334,12 +444,12 @@ export default async function Home({ params }) {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <Reveal>
-              <h4 className="text-primary-400 font-bold tracking-widest text-sm uppercase mb-4">{dict?.faq?.badge || "Support Hub"}</h4>
+              <p className="text-primary-400 font-bold tracking-widest text-sm uppercase mb-4">{dict?.faq?.badge || "Support Hub"}</p>
               <h2 className="text-3xl lg:text-5xl font-bold text-white">{dict?.faq?.title_1 || "Expert"} <span className="text-gradient-premium">{dict?.faq?.title_2 || "FAQ"}</span></h2>
             </Reveal>
           </div>
           <Reveal delay={0.2}>
-            <FAQAccordion items={dict?.faq?.items || faqItems} />
+            <FAQAccordion items={activeFaqItems} />
           </Reveal>
         </div>
       </section>
@@ -351,7 +461,10 @@ export default async function Home({ params }) {
       <section className="container mx-auto px-6 relative z-10">
         <GlassCard className="!bg-[#070B17] border border-primary-500/20 overflow-hidden relative max-w-6xl mx-auto rounded-3xl shadow-[0_0_50px_rgba(109,76,255,0.1)]">
           <div className="absolute inset-0 bg-gradient-to-r from-primary-900/20 to-transparent opacity-50" />
-          <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] mix-blend-overlay" />
+          <div
+            className="absolute top-0 right-0 w-full h-full opacity-[0.12] pointer-events-none"
+            style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+          />
           
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-12">
             <div className="text-left max-w-2xl">
