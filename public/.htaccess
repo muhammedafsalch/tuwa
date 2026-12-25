@@ -1,4 +1,8 @@
+ErrorDocument 400 /404.html
+ErrorDocument 401 /404.html
+ErrorDocument 403 /404.html
 ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html
 
 # Ensure proper MIME types for fonts, WebP, and static assets
 <IfModule mod_mime.c>

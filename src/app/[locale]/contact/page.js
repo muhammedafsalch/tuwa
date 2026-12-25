@@ -153,17 +153,16 @@ export default async function ContactPage({ params }) {
               </a>
             </div>
             
-            <div className="w-full h-[400px] sm:h-[450px] rounded-xl overflow-hidden border border-white/10 relative">
+            <div className="w-full h-[400px] sm:h-[450px] rounded-xl overflow-hidden border border-white/10 relative bg-[#0B1120]">
               <iframe
                 title="Tuwa Translations and Business Services Location Map in Doha Qatar"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.5!2d51.5500006!3d25.2506139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45cf3408c1f477%3A0xb0cebe2c7d5df134!2sTuwa%20Translations%20and%20Business%20Services!5e0!3m2!1sen!2sqa!4v1700000000000!5m2!1sen!2sqa"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=51.5475%2C25.2465%2C51.5575%2C25.2545&layer=mapnik&marker=25.2506139%2C51.5525755"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full filter contrast-[1.05]"
+                className="w-full h-full"
               />
             </div>
           </GlassCard>

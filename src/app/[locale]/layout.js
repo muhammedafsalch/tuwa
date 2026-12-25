@@ -1,7 +1,6 @@
 import "../globals.css";
 import { Poppins, Anek_Malayalam, Tajawal } from "next/font/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { GoogleTagManager } from '@next/third-parties/google';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppWidget from "@/components/ui/WhatsAppWidget";
@@ -169,7 +168,6 @@ export default async function RootLayout({ children, params }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <SpeedInsights />
         
         {/* Global ambient background glow */}
         <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
